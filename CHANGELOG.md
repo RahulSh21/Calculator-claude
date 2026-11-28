@@ -6,6 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.0.2] — M1 Basic & scientific calculator
+
+### Added
+- Own expression engine: tokens → Pratt parser → evaluator. No `eval`.
+- Exact rational arithmetic (`0.1 + 0.2 = 0.3`, `1 ÷ 3 × 3 = 1`); irrational results computed to 60 digits and kept to 34 significant digits. Exact answers wherever they exist (`√(9/4)`, `sin 30°`, `log 1000`, `(−8)^(1/3)`).
+- Basic keypad: digits, + − × ÷, %, ±, decimal, smart parentheses, C/AC, backspace (long-press clears), live preview.
+- Scientific keys (toggle in portrait, always in landscape): sin/cos/tan and inverses, hyperbolic and inverses (2nd / hyp), ln, log, eˣ, 10ˣ, xʸ, ʸ√x, √, ∛, x², x³, x!, 1/x, |x|, π, e, EXP, DEG/RAD, MC/MR/M+/M−.
+- Percent like a desk calculator (`200 + 10% = 220`).
+- History of the last 100 results: tap to reuse, swipe to delete with undo, clear all, long-press to copy.
+- Copy / paste from the display (long-press); pasted text accepts `*`, `/`, `x`, `sqrt(`, grouping commas.
+- Indian (12,34,567) and international (1,234,567) number format, defaulting to Indian on devices set to India.
+- Settings: theme (system / light / dark), number format, key vibration.
+- Hidden vault entry hook stubbed: PIN + vault key and long-press of the vault key reach an inactive hook; the vault key is read from storage (default "−").
+- English and Hindi strings, screen-reader labels for every key, layout tested from 320×568 to tablets and at 2× text size.
+- CI coverage gate: parser and math engine must stay ≥ 95% (currently 99.6%).
+
+### Fixed
+- Hindi-locale crash: Material localizations now come from `material_ui`.
+
 ## [0.0.1] — M0 Project foundation
 
 ### Added

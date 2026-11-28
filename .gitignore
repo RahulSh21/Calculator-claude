@@ -63,3 +63,6 @@ app.*.map.json
 *.mobileprovision
 /supabase/.temp/
 /supabase/.branches/
+
+# Local Claude Code preview config
+/.claude/

@@ -1,0 +1,79 @@
+import 'package:calculator/app/app.dart';
+import 'package:calculator/app/flavor.dart';
+import 'package:calculator/core/lock/vault_entry.dart';
+import 'package:calculator/core/storage/key_value_store.dart';
+import 'package:calculator/features/calculator/presentation/calculator_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Records what the calculator hands to the vault (for the M1 stub tests).
+class RecordingVaultHook implements VaultEntryHook {
+  final List<String> pins = [];
+  int setupGestures = 0;
+
+  @override
+  void onSetupGesture() => setupGestures++;
+
+  @override
+  Future<void> onPinCandidate(String digits) async => pins.add(digits);
+}
+
+List<Override> testOverrides({
+  KeyValueStore? store,
+  VaultEntryHook? hook,
+  Flavor flavor = Flavor.dev,
+}) => [
+  appConfigProvider.overrideWithValue(AppConfig.fromEnvironment(flavor)),
+  keyValueStoreProvider.overrideWithValue(store ?? InMemoryKeyValueStore()),
+  if (hook != null) vaultEntryHookProvider.overrideWithValue(hook),
+];
+
+ProviderContainer testContainer({KeyValueStore? store, VaultEntryHook? hook}) {
+  final c = ProviderContainer(
+    overrides: testOverrides(store: store, hook: hook),
+  );
+  addTearDown(c.dispose);
+  return c;
+}
+
+/// Pumps the whole app on a portrait phone-sized screen.
+Future<ProviderContainer> pumpApp(
+  WidgetTester tester, {
+  KeyValueStore? store,
+  VaultEntryHook? hook,
+  Flavor flavor = Flavor.dev,
+  Size size = const Size(400, 860),
+}) async {
+  tester.view
+    ..physicalSize = size * 3
+    ..devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  final container = ProviderContainer(
+    overrides: testOverrides(store: store, hook: hook, flavor: flavor),
+  );
+  addTearDown(container.dispose);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: const CalculatorApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return container;
+}
+
+/// Taps keys by name, e.g. `tapKeys(tester, [CalcKey.d1, CalcKey.plus])`.
+Future<void> tapKeys(WidgetTester tester, List<CalcKey> keys) async {
+  for (final k in keys) {
+    await tester.tap(find.byKey(ValueKey('key_${k.name}')));
+    await tester.pump();
+  }
+}
+
+String displayText(WidgetTester tester) =>
+    tester.widget<Text>(find.byKey(const Key('calculator_display'))).data!;
+
+String expressionText(WidgetTester tester) =>
+    tester.widget<Text>(find.byKey(const Key('calculator_expression'))).data!;
