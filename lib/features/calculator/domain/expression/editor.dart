@@ -27,9 +27,52 @@ abstract final class ExpressionEditor {
     token,
   ];
 
+  // ------------------------------------------------- negative numbers (±)
+
+  /// Start index of a trailing `(−N)` group, as made by ±.
+  static int? _signGroupStart(List<String> t) {
+    final n = t.length;
+    if (n >= 4 &&
+        t[n - 1] == Tok.close &&
+        t[n - 3] == Tok.minus &&
+        t[n - 4] == Tok.open &&
+        (Tok.isNumber(t[n - 2]) || Tok.isValue(t[n - 2]))) {
+      return n - 4;
+    }
+    return null;
+  }
+
+  /// Applies [edit] to the number inside a trailing `(−N)`, keeping the
+  /// group closed. Returns null when there is no such group (or the edit
+  /// would no longer leave a single number inside).
+  static List<String>? _editSignGroup(
+    List<String> t,
+    List<String> Function(List<String>) edit,
+  ) {
+    final start = _signGroupStart(t);
+    if (start == null || !Tok.isNumber(t[start + 2])) return null;
+    final inner = edit([t[start + 2]]);
+    final prefix = t.sublist(0, start);
+    if (inner.isEmpty) return prefix;
+    if (inner.length == 1 && Tok.isNumber(inner.single)) {
+      return [...prefix, Tok.open, Tok.minus, inner.single, Tok.close];
+    }
+    return null;
+  }
+
+  /// True while a number (or a `(−N)` from ±) is being typed.
+  static bool isEditingNumber(List<String> t) {
+    final last = _last(t);
+    if (last != null && Tok.isNumber(last)) return true;
+    final start = _signGroupStart(t);
+    return start != null && Tok.isNumber(t[start + 2]);
+  }
+
   // ----------------------------------------------------------------- input
 
   static List<String> digit(List<String> t, int d) {
+    final inGroup = _editSignGroup(t, (x) => digit(x, d));
+    if (inGroup != null) return inGroup;
     final last = _last(t);
     final s = '$d';
     if (last != null && Tok.isNumber(last)) {
@@ -45,6 +88,8 @@ abstract final class ExpressionEditor {
   }
 
   static List<String> decimalPoint(List<String> t) {
+    final inGroup = _editSignGroup(t, decimalPoint);
+    if (inGroup != null) return inGroup;
     final last = _last(t);
     if (last != null && Tok.isNumber(last)) {
       if (last.contains('.') || last.contains('E')) return t;
@@ -56,6 +101,8 @@ abstract final class ExpressionEditor {
 
   /// EXP: starts the exponent of the current number (`1.5E…`).
   static List<String> exponent(List<String> t) {
+    final inGroup = _editSignGroup(t, exponent);
+    if (inGroup != null) return inGroup;
     final last = _last(t);
     if (last == null || !Tok.isCompleteNumber(last) || last.contains('E')) {
       return t;
@@ -70,9 +117,16 @@ abstract final class ExpressionEditor {
     assert(Tok.binary.contains(op), op);
     final last = _last(t);
 
-    // Negative exponent while typing `2E` → `2E-`.
+    // Negative exponent while typing `2E` → `2E-` (also inside `(−2E)`).
     if (op == Tok.minus && last != null && last.endsWith('E')) {
       return _replaceLast(t, '$last-');
+    }
+    if (op == Tok.minus) {
+      final start = _signGroupStart(t);
+      if (start != null && t[start + 2].endsWith('E')) {
+        final inGroup = _editSignGroup(t, (x) => ['${x.single}-']);
+        if (inGroup != null) return inGroup;
+      }
     }
     if (last == null || last == Tok.open || Tok.isFunction(last)) {
       // Only a unary minus can start an operand.
@@ -93,14 +147,25 @@ abstract final class ExpressionEditor {
       }
       return [...base, op];
     }
-    if (!Tok.endsOperand(last) || _full(t)) return t;
+    if (!Tok.endsOperand(last) || _full(t) || _waitingForExponent(t)) {
+      return t;
+    }
     return [...t, op];
+  }
+
+  /// `(−2E)` / `(−2E-)`: the exponent digits haven't been typed yet.
+  static bool _waitingForExponent(List<String> t) {
+    final start = _signGroupStart(t);
+    return start != null &&
+        !Tok.isCompleteNumber(t[start + 2]) &&
+        Tok.isNumber(t[start + 2]);
   }
 
   static List<String> postfix(List<String> t, String op) {
     assert(Tok.postfix.contains(op), op);
     final last = _last(t);
     if (last == null || !Tok.endsOperand(last) || _full(t)) return t;
+    if (_waitingForExponent(t)) return t;
     return [...t, op];
   }
 
@@ -111,6 +176,7 @@ abstract final class ExpressionEditor {
     if (last != null && Tok.isNumber(last) && !Tok.endsOperand(last)) {
       return t; // `2E` waiting for exponent digits
     }
+    if (_waitingForExponent(t)) return t;
     return [...t, token];
   }
 
@@ -131,23 +197,30 @@ abstract final class ExpressionEditor {
     return operandStart(t, Tok.open);
   }
 
-  /// ±: wraps the current number as `(−n`, or unwraps it again.
+  /// ±: wraps the current number as a closed `(−n)` you can keep typing
+  /// into, or unwraps it again. With no number yet it starts `(−0)`.
   static List<String> toggleSign(List<String> t) {
+    final group = _signGroupStart(t);
+    if (group != null) return [...t.sublist(0, group), t[group + 2]];
     final last = _last(t);
     if (last != null && (Tok.isNumber(last) || Tok.isValue(last))) {
-      final n = t.length;
-      if (n >= 3 && t[n - 2] == Tok.minus && t[n - 3] == Tok.open) {
-        return [...t.sublist(0, n - 3), last];
-      }
-      if (n + 2 > maxTokens) return t;
-      return [...t.sublist(0, n - 1), Tok.open, Tok.minus, last];
+      if (t.length + 3 > maxTokens) return t;
+      return [
+        ...t.sublist(0, t.length - 1),
+        Tok.open,
+        Tok.minus,
+        last,
+        Tok.close,
+      ];
     }
     if (last != null && Tok.endsOperand(last)) return t;
-    if (t.length + 2 > maxTokens) return t;
-    return [...t, Tok.open, Tok.minus];
+    if (t.length + 4 > maxTokens) return t;
+    return [...t, Tok.open, Tok.minus, '0', Tok.close];
   }
 
   static List<String> backspace(List<String> t) {
+    final inGroup = _editSignGroup(t, backspace);
+    if (inGroup != null) return inGroup;
     final last = _last(t);
     if (last == null) return t;
     if (Tok.isNumber(last) && last.length > 1) {
@@ -158,6 +231,10 @@ abstract final class ExpressionEditor {
 
   /// C: clears the number being typed; with no number, clears everything.
   static List<String> clearEntry(List<String> t) {
+    final group = _signGroupStart(t);
+    if (group != null && Tok.isNumber(t[group + 2])) {
+      return t.sublist(0, group);
+    }
     final last = _last(t);
     if (last != null && Tok.isNumber(last)) return t.sublist(0, t.length - 1);
     return const [];
@@ -173,5 +250,6 @@ abstract final class ExpressionEditor {
 
   /// True when [t] is just a number literal (nothing to calculate).
   static bool isSingleNumber(List<String> t) =>
-      t.length == 1 && (Tok.isNumber(t.first) || Tok.isValue(t.first));
+      (t.length == 1 && (Tok.isNumber(t.first) || Tok.isValue(t.first))) ||
+      (t.length == 4 && _signGroupStart(t) == 0);
 }

@@ -120,21 +120,55 @@ void main() {
   });
 
   group('sign toggle', () {
-    test('wraps and unwraps the current number', () {
-      expect(keys('5 ±'), ['(', '−', '5']);
+    test('wraps the current number in a closed group, and unwraps it', () {
+      expect(keys('5 ±'), ['(', '−', '5', ')']);
       expect(keys('5 ± ±'), ['5']);
-      expect(keys('2 + 5 ±'), ['2', '+', '(', '−', '5']);
+      expect(keys('2 + 5 ±'), ['2', '+', '(', '−', '5', ')']);
     });
-    test('starts a negative group when no number', () {
-      expect(keys('±'), ['(', '−']);
-      expect(keys('2 × ±'), ['2', '×', '(', '−']);
+    test('keeps typing inside the group', () {
+      expect(keys('5 ± 6'), ['(', '−', '56', ')']);
+      expect(keys('5 ± . 2'), ['(', '−', '5.2', ')']);
+      expect(keys('5 ± EXP − 3'), ['(', '−', '5E-3', ')']);
     });
-    test('ignored after a closed operand', () {
+    test('with no number it starts (−0) and the next digit replaces 0', () {
+      expect(keys('±'), ['(', '−', '0', ')']);
+      expect(keys('± 7'), ['(', '−', '7', ')']);
+      expect(keys('2 × ± 3'), ['2', '×', '(', '−', '3', ')']);
+      expect(keys('± .'), ['(', '−', '0.', ')']);
+    });
+    test('operators and postfix continue after the group', () {
+      expect(keys('5 ± + 1'), ['(', '−', '5', ')', '+', '1']);
+      expect(keys('5 ± ²'), ['(', '−', '5', ')', '²']);
+    });
+    test('incomplete exponent inside the group blocks operators', () {
+      expect(keys('5 ± EXP +'), ['(', '−', '5E', ')']);
+      expect(keys('5 ± EXP %'), ['(', '−', '5E', ')']);
+      expect(keys('5 ± EXP π'), ['(', '−', '5E', ')']);
+    });
+    test('backspace edits inside, then removes the group', () {
+      expect(keys('5 6 ± ⌫'), ['(', '−', '5', ')']);
+      expect(keys('5 6 ± ⌫ ⌫'), <String>[]);
+      expect(keys('2 + 5 ± ⌫'), ['2', '+']);
+    });
+    test('C clears the whole negative number', () {
+      expect(keys('2 + 5 6 ± C'), ['2', '+']);
+    });
+    test('ignored after another closed operand', () {
       expect(keys('( 2 ) ±'), ['(', '2', ')']);
+      expect(keys('π ±'), ['π']);
     });
-    test('works on stored values', () {
+    test('works on stored values (not editable inside)', () {
       final v = valueToken(Value.fromInt(7));
-      expect(E.toggleSign([v]), ['(', '−', v]);
+      final wrapped = E.toggleSign([v]);
+      expect(wrapped, ['(', '−', v, ')']);
+      expect(E.toggleSign(wrapped), [v]);
+      expect(E.digit(wrapped, 1), [...wrapped, '1']);
+    });
+    test('editing state', () {
+      expect(E.isEditingNumber(keys('5 ±')), isTrue);
+      expect(E.isEditingNumber(keys('5')), isTrue);
+      expect(E.isEditingNumber(keys('5 +')), isFalse);
+      expect(E.isEditingNumber(const []), isFalse);
     });
   });
 
@@ -179,5 +213,7 @@ void main() {
     expect(E.isSingleNumber([valueToken(Value.one)]), isTrue);
     expect(E.isSingleNumber(['5', '+']), isFalse);
     expect(E.isSingleNumber(['π']), isFalse);
+    expect(E.isSingleNumber(['(', '−', '5', ')']), isTrue);
+    expect(E.isSingleNumber(['1', '(', '−', '5', ')']), isFalse);
   });
 }

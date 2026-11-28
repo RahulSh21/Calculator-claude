@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows
 - Exact rational arithmetic (`0.1 + 0.2 = 0.3`, `1 ÷ 3 × 3 = 1`); irrational results computed to 60 digits and kept to 34 significant digits. Exact answers wherever they exist (`√(9/4)`, `sin 30°`, `log 1000`, `(−8)^(1/3)`).
 - Basic keypad: digits, + − × ÷, %, ±, decimal, smart parentheses, C/AC, backspace (long-press clears), live preview.
 - Scientific keys (toggle in portrait, always in landscape): sin/cos/tan and inverses, hyperbolic and inverses (2nd / hyp), ln, log, eˣ, 10ˣ, xʸ, ʸ√x, √, ∛, x², x³, x!, 1/x, |x|, π, e, EXP, DEG/RAD, MC/MR/M+/M−.
+- ± makes a closed, editable negative number: `5 ±` → `(−5)`, then typing continues inside it.
 - Percent like a desk calculator (`200 + 10% = 220`).
 - History of the last 100 results: tap to reuse, swipe to delete with undo, clear all, long-press to copy.
 - Copy / paste from the display (long-press); pasted text accepts `*`, `/`, `x`, `sqrt(`, grouping commas.

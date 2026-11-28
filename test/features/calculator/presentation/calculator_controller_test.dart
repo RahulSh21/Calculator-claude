@@ -148,6 +148,29 @@ void main() {
     });
   });
 
+  group('± key', () {
+    test('makes a closed negative number that evaluates', () {
+      final c = testContainer()
+        ..type('5')
+        ..press(CalcKey.sign);
+      expect(c.s.tokens, ['(', '−', '5', ')']);
+      expect(c.s.clearsAll, isFalse, reason: 'C clears the negative number');
+      expect(c.s.preview, isNull, reason: 'a lone number needs no preview');
+      c.type('×3=');
+      expect(c.result, '-15');
+    });
+
+    test('negates the previous result', () {
+      final c = testContainer()
+        ..type('2+3=')
+        ..press(CalcKey.sign);
+      expect(c.s.tokens.first, '(');
+      expect(c.s.tokens.last, ')');
+      c.type('=');
+      expect(c.result, '-5');
+    });
+  });
+
   group('scientific keys', () {
     test('sin 30 in degrees', () {
       final c = testContainer()

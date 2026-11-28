@@ -99,8 +99,7 @@ class CalculatorState {
   bool get clearsAll =>
       showingResult ||
       error != null ||
-      tokens.isEmpty ||
-      !Tok.isNumber(tokens.last);
+      !ExpressionEditor.isEditingNumber(tokens);
 
   CalculatorState copyWith({
     List<String>? tokens,
