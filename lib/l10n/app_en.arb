@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "Calculator",
+  "@appTitle": {
+    "description": "App name shown in the task switcher. Must stay 'Calculator'."
+  },
+  "displayLabel": "Result",
+  "@displayLabel": {
+    "description": "Screen-reader label for the calculator display."
+  }
+}
