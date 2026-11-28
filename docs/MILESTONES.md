@@ -35,19 +35,19 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 
 ---
 
-## M1 — Basic & scientific calculator ⬜
+## M1 — Basic & scientific calculator 🟨
 **Branch:** `feat/m1-calculator` · **Tag:** `v0.0.2`
 
-- [ ] Expression parser (tokenizer → shunting-yard / Pratt parser), no `eval`
-- [ ] Arbitrary-precision decimal engine (0.1 + 0.2 = 0.3)
-- [ ] Basic keypad: digits, + − × ÷, %, ±, decimal, C/AC, backspace, live preview
-- [ ] Scientific keypad (landscape + toggle): trig + inverse, hyperbolic, log, ln, powers, roots, n!, 1/x, |x|, π, e, EXP, parentheses
-- [ ] DEG/RAD, memory keys (MC, MR, M+, M−)
-- [ ] History (reuse, swipe delete, clear all), copy/paste, haptics
-- [ ] Number format: Indian (1,00,000) / international (100,000)
-- [ ] Theme: light / dark / system
-- [ ] Hidden vault entry hook (long-press "−" and PIN + "−") stubbed but inactive; vault key read from a setting so it can be changed later
-- [ ] Unit tests ≥ 95% coverage on parser & math engine; widget tests for keypad
+- [x] Expression parser (tokenizer → shunting-yard / Pratt parser), no `eval`
+- [x] Arbitrary-precision decimal engine (0.1 + 0.2 = 0.3)
+- [x] Basic keypad: digits, + − × ÷, %, ±, decimal, C/AC, backspace, live preview
+- [x] Scientific keypad (landscape + toggle): trig + inverse, hyperbolic, log, ln, powers, roots, n!, 1/x, |x|, π, e, EXP, parentheses
+- [x] DEG/RAD, memory keys (MC, MR, M+, M−)
+- [x] History (reuse, swipe delete, clear all), copy/paste, haptics
+- [x] Number format: Indian (1,00,000) / international (100,000)
+- [x] Theme: light / dark / system
+- [x] Hidden vault entry hook (long-press "−" and PIN + "−") stubbed but inactive; vault key read from a setting so it can be changed later
+- [x] Unit tests ≥ 95% coverage on parser & math engine; widget tests for keypad
 
 **Done when:** all calculator tests pass and no permission prompt or login appears anywhere.
 

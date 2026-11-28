@@ -7,7 +7,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('app launches to the calculator', (tester) async {
-    app.main();
+    await app.main();
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('calculator_display')), findsOneWidget);
   });

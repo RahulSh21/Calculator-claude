@@ -1,5 +1,6 @@
 import 'package:calculator/app/router.dart';
 import 'package:calculator/app/theme.dart';
+import 'package:calculator/features/settings/presentation/settings_controller.dart';
 import 'package:calculator/l10n/gen/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,8 +15,13 @@ class CalculatorApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: ref.watch(themeModeProvider),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      themeMode: ref.watch(settingsProvider.select((s) => s.themeMode)),
+      // material_ui ships its own Material/Cupertino localizations; the
+      // generated list would wire in the legacy ones and crash in Hindi.
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
     );

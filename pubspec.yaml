@@ -3,13 +3,14 @@ description: "Calculator – Converter & Tools"
 publish_to: 'none'
 
 # Version comes from the milestone tags in docs/MILESTONES.md.
-version: 0.0.1+1
+version: 0.0.2+2
 
 environment:
   sdk: ^3.14.0
 
 dependencies:
   cupertino_icons: ^1.0.8
+  decimal: ^3.2.7
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -18,6 +19,9 @@ dependencies:
   go_router: ^18.1.4
   intl: ^0.20.3
   material_ui: ^1.1.0
+  meta: ^1.19.0
+  rational: ^2.2.3
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
