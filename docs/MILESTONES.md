@@ -28,14 +28,14 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [x] Riverpod, go_router, lint rules (`very_good_analysis` or `flutter_lints` strict), formatter
 - [x] GitHub Actions CI: analyze + test + build Android & iOS on every PR
 - [x] Environments: `dev`, `staging`, `prod` (flavors / schemes, separate Supabase projects)
-- [x] `docs/` committed: ARCHITECTURE.md, MILESTONES.md, PROMPT.md; plus README, SECURITY.md (stub), CHANGELOG.md
+- [x] `docs/` committed: ARCHITECTURE.md, MILESTONES.md; plus README, SECURITY.md (stub), CHANGELOG.md
 - [x] Conventional Commits + PR template + issue templates
 
 **Done when:** an empty app builds in CI for both platforms and installs as "Calculator".
 
 ---
 
-## M1 — Basic & scientific calculator 🟨
+## M1 — Basic & scientific calculator ✅
 **Branch:** `feat/m1-calculator` · **Tag:** `v0.0.2`
 
 - [x] Expression parser (tokenizer → shunting-yard / Pratt parser), no `eval`

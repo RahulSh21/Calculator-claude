@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `docs/SCREEN_FLOW.md`: every screen and what you tap to move between them.
+- PR titles are fixed automatically from the branch name; work branches opened against `main` are rejected.
+
+### Removed
+- `docs/PROMPT.md` (its remaining requirements moved into ARCHITECTURE.md §1).
+
 ## [0.0.2] — M1 Basic & scientific calculator
 
 ### Added
