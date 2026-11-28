@@ -9,7 +9,7 @@ All notable changes to this project are documented here. The format follows
 ## [0.0.1] — M0 Project foundation
 
 ### Added
-- Flutter project (Android API 26+, iOS 15+) installed as **Calculator**; app id `io.github.rahulsh21.calculator`.
+- Flutter project (Android API 26+, iOS 15+) installed as **Calculator**; app id `io.github.rahulsh21.calculatorconvertertools`.
 - `dev`, `staging`, `prod` flavors: Android product flavors, iOS schemes and per-flavor build configurations, `main_<flavor>.dart` entry points, env files for separate Supabase projects.
 - Riverpod, go_router, English + Hindi localization scaffold, light / dark / system theme.
 - Folder structure from `docs/ARCHITECTURE.md` §5.

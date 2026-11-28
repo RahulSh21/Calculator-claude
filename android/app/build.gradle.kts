@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.rahulsh21.calculator"
+    namespace = "io.github.rahulsh21.calculatorconvertertools"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.rahulsh21.calculator"
+        applicationId = "io.github.rahulsh21.calculatorconvertertools"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // Android 8.0+ (ARCHITECTURE / PROMPT: API 26+).

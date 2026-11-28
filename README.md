@@ -17,9 +17,9 @@ The design is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and the roadmap 
 
 | Flavor | Entry point | Android app id / iOS bundle id | Home-screen name |
 |---|---|---|---|
-| `dev` | `lib/main_dev.dart` | `io.github.rahulsh21.calculator.dev` | Calculator Dev |
-| `staging` | `lib/main_staging.dart` | `io.github.rahulsh21.calculator.staging` | Calculator Stg |
-| `prod` | `lib/main_prod.dart` | `io.github.rahulsh21.calculator` | **Calculator** |
+| `dev` | `lib/main_dev.dart` | `io.github.rahulsh21.calculatorconvertertools.dev` | Calculator Dev |
+| `staging` | `lib/main_staging.dart` | `io.github.rahulsh21.calculatorconvertertools.staging` | Calculator Stg |
+| `prod` | `lib/main_prod.dart` | `io.github.rahulsh21.calculatorconvertertools` | **Calculator** |
 
 Each flavor talks to its own Supabase project. On iOS each flavor is an Xcode scheme (`dev`, `staging`, `prod`) with `Debug-*`, `Profile-*`, `Release-*` configurations.
 
