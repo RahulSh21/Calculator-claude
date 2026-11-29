@@ -35,8 +35,8 @@ A cross-platform (Android + iOS) app installed and shown on the home screen as *
 | Secure key storage | Android Keystore (StrongBox if available), iOS Keychain + Secure Enclave | Hardware-backed device key |
 | Math | `decimal` / `rational` packages + own parser | Arbitrary precision, no `eval` |
 | Currency rates | ExchangeRate-API open access (`open.er-api.com`, no key, daily) | Free, ~160 currencies incl. INR/AED; attribution shown; cached 12 h |
-| OCR | Google ML Kit Text Recognition (on-device) | Camera math, document scan fields |
-| Speech | Platform recognisers via `speech_to_text` (on-device where available) | Voice input, no audio leaves the phone |
+| OCR | Google ML Kit Text Recognition (on-device), via `google_mlkit_text_recognition`; on iOS the ML Kit binaries come through the community Swift package `d-date/google-mlkit-swiftpm` | Camera math, document scan fields; photo deleted right after reading |
+| Speech | Platform recognisers via `speech_to_text`, forced on-device (`onDevice: true`) | Voice input, no audio leaves the phone; languages without an offline model fall back to typing |
 | Backend | Supabase (Auth, Postgres, Storage, Edge Functions), region **ap-south-1 (Mumbai)** | Row-level security, India data residency, can self-host later |
 | Payments | RevenueCat over StoreKit 2 + Google Play Billing | Mandatory store billing, server-side receipts, webhooks |
 | Push (later) | FCM (Android), APNs (iOS) | Telegram push registration |

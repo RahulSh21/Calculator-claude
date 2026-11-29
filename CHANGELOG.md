@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — M3c Camera math and voice input
+- Mic button: say a calculation or a conversion in English, Hindi or Hinglish ("twelve times five", "ढाई सौ लीटर को गैलन में", "500 ka 20 pratishat"); preview, then use it in the calculator or open the converter. Speech recognition is forced on-device, so no audio leaves the phone; languages without an offline model explain and suggest typing.
+- Voice grammars are JSON (`assets/voice/grammars/en.json`, `hi.json`, `hinglish.json`): numbers (incl. all Hindi 0–99, lakh, crore, डेढ़, ढाई, सवा, साढ़े, पौने), operators, percent, units and currencies. New languages need only a new file.
+- Camera button: photo → on-device text recognition (ML Kit) → pick / edit the expression → use. Fixes common OCR slips (x→×, O→0, l→1), skips question labels and "= ?"; the photo is deleted after reading.
+- Camera and microphone permissions are asked only when those buttons are tapped (Android RECORD_AUDIO; iOS usage texts).
+
 ### Added — M3b Programmer mode and graphing
 - Programmer: HEX / DEC / OCT / BIN shown together (tap one to type in it), 8/16/32/64-bit words, signed (two's complement) or unsigned, AND, OR, XOR, NOT, <<, >> (arithmetic when signed), + − × ÷ MOD with wrap-around like a CPU register.
 - Graph: up to 3 functions of x (e.g. `x^2 − 2x + 1`, `sin(x)`, `sqrt(x)`), pinch to zoom, drag to pan, touch-and-hold to trace values, DEG/RAD, reset view; asymptotes (e.g. `tan(x)`) aren't joined.

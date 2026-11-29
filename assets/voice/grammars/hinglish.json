@@ -1,0 +1,120 @@
+{
+ "id": "hinglish",
+ "name": "Hinglish",
+ "locale": "en-IN",
+ "extends": "en",
+ "numbers": {
+  "ek": "1",
+  "do": "2",
+  "teen": "3",
+  "char": "4",
+  "chaar": "4",
+  "paanch": "5",
+  "panch": "5",
+  "chhe": "6",
+  "chah": "6",
+  "che": "6",
+  "saat": "7",
+  "aath": "8",
+  "nau": "9",
+  "das": "10",
+  "gyarah": "11",
+  "gyaarah": "11",
+  "barah": "12",
+  "baarah": "12",
+  "terah": "13",
+  "chaudah": "14",
+  "pandrah": "15",
+  "solah": "16",
+  "satrah": "17",
+  "atharah": "18",
+  "unnis": "19",
+  "bees": "20",
+  "pachchis": "25",
+  "pachees": "25",
+  "tees": "30",
+  "chalis": "40",
+  "chalees": "40",
+  "pachas": "50",
+  "pachaas": "50",
+  "saath": "60",
+  "sattar": "70",
+  "assi": "80",
+  "nabbe": "90",
+  "dedh": "1.5",
+  "dhai": "2.5",
+  "adha": "0.5",
+  "aadha": "0.5"
+ },
+ "multipliers": {
+  "sau": "100",
+  "hazaar": "1000",
+  "hazar": "1000",
+  "hajar": "1000",
+  "karod": "10000000"
+ },
+ "modifiers": {
+  "sava": "0.25",
+  "savaa": "0.25",
+  "saadhe": "0.5",
+  "sadhe": "0.5",
+  "paune": "-0.25"
+ },
+ "operators": {
+  "jod": "+",
+  "jodo": "+",
+  "ghata": "−",
+  "ghatao": "−",
+  "kam": "−",
+  "guna": "×",
+  "gune": "×",
+  "bhaag": "÷",
+  "bhag": "÷",
+  "bata": "÷",
+  "divide": "÷",
+  "ka square": "²",
+  "ka cube": "³"
+ },
+ "percent": [
+  "pratishat",
+  "pratisat"
+ ],
+ "percentOf": [],
+ "possessive": [
+  "ka",
+  "ki",
+  "ke"
+ ],
+ "point": [
+  "dashamlav"
+ ],
+ "separators": [
+  "ko",
+  "mein",
+  "me",
+  "se"
+ ],
+ "fillers": [
+  "kitna",
+  "kitne",
+  "kitni",
+  "hota",
+  "hote",
+  "hoti",
+  "hai",
+  "hain",
+  "kya",
+  "batao",
+  "barabar",
+  "aur",
+  "karo",
+  "convert karo"
+ ],
+ "units": {
+  "liter": "volume:L",
+  "litre": "volume:L",
+  "kilo": "weight:kg",
+  "rupaye": "currency:INR",
+  "rupay": "currency:INR"
+ }
+}

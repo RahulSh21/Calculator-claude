@@ -7,6 +7,7 @@ import 'package:calculator/features/calculator/presentation/calculator_controlle
 import 'package:calculator/features/calculator/presentation/widgets/display.dart';
 import 'package:calculator/features/calculator/presentation/widgets/keypad.dart';
 import 'package:calculator/features/settings/presentation/settings_controller.dart';
+import 'package:calculator/features/tools/presentation/input_sheets.dart';
 import 'package:calculator/l10n/gen/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -119,6 +120,18 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
         ),
       ),
     );
+    final voiceButton = IconButton(
+      key: const Key('open_voice'),
+      tooltip: l.voiceInput,
+      icon: const Icon(Icons.mic_none),
+      onPressed: () => showVoiceSheet(context),
+    );
+    final cameraButton = IconButton(
+      key: const Key('open_camera'),
+      tooltip: l.cameraMath,
+      icon: const Icon(Icons.photo_camera_outlined),
+      onPressed: () => scanMaths(context, ref),
+    );
     final display = CalculatorDisplay(onLongPress: _showClipboardMenu);
 
     final Widget body;
@@ -137,6 +150,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Row(children: [historyButton, moreMenu]),
+                      Row(children: [voiceButton, cameraButton]),
                       backspaceButton,
                     ],
                   ),
@@ -171,6 +185,8 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
                 onPressed: () => setState(() => _scientific = !_scientific),
               ),
               historyButton,
+              voiceButton,
+              cameraButton,
               const Spacer(),
               backspaceButton,
             ],

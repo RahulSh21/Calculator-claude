@@ -71,10 +71,10 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [x] Everyday: age, date difference / add-subtract days, BMI, percentage change
 - [x] Programmer mode: BIN/OCT/DEC/HEX + bitwise AND, OR, XOR, NOT, shifts
 - [x] Graphing: up to 3 functions, pinch-zoom, pan, trace
-- [ ] Camera math: on-device ML Kit text recognition → confirm expression → solve
-- [ ] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
+- [x] Camera math: on-device ML Kit text recognition → confirm expression → solve
+- [x] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
 - [ ] Home-screen widget (Android App Widget + iOS WidgetKit)
-- [ ] Mic / camera permission asked **only when the user taps the mic / camera button** (calculator features, not vault)
+- [x] Mic / camera permission asked **only when the user taps the mic / camera button** (calculator features, not vault)
 - [x] Golden tests for financial formulas against known bank calculators
 
 **Done when:** internal testers use it as a daily calculator for one week with no crash.
