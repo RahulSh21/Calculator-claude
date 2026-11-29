@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] — v0.1 Calculator alpha (M3: tools, camera, voice, widget)
+
+### Added — M3d Home-screen widget
+- Android App Widget and iOS WidgetKit widget (small and medium) showing the last calculation; tap opens the calculator. Updates after every calculation, when history is cleared and when the number format changes. Calculator data only, never vault data.
+- iOS: `CalculatorWidget` extension target (one build configuration per flavor, embedded before Flutter's Thin Binary phase) and an App Group shared with the app.
+
 ### Changed
 - Android CI builds use JDK 21 (lint in AGP 9 needs it).
 - M12 (more voice languages) moved forward: it is now built right after M8, before payments, and tagged v0.6.0.

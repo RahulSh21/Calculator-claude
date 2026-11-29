@@ -105,7 +105,7 @@ lib/
     calculator/           # basic + scientific (data / domain / presentation)
     converter/
     tools/                # financial, everyday, programmer, graph, camera_math, voice
-    widget/
+    widget/               # home-screen widget sync (last calculation only, never vault data)
     vault_setup/          # wizard: account, PIN, recovery key, warnings, permissions, plan
     auth/
     files/
