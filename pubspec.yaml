@@ -3,7 +3,7 @@ description: "Calculator – Converter & Tools"
 publish_to: 'none'
 
 # Version comes from the milestone tags in docs/MILESTONES.md.
-version: 0.0.3+3
+version: 0.1.0+4
 
 environment:
   sdk: ^3.14.0
