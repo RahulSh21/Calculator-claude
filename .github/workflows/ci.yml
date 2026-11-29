@@ -35,6 +35,8 @@ jobs:
         run: flutter test --coverage
       - name: Coverage gate (parser + math engine ≥ 95%)
         run: tool/check_coverage.sh coverage/lcov.info lib/features/calculator/domain/ 95
+      - name: Coverage gate (unit conversions + currency ≥ 95%)
+        run: tool/check_coverage.sh coverage/lcov.info lib/features/converter/domain/ 95
       - uses: actions/upload-artifact@v4
         with:
           name: coverage

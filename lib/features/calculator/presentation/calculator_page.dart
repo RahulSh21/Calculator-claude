@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:calculator/app/more_menu.dart';
 import 'package:calculator/app/router.dart';
 import 'package:calculator/features/calculator/domain/number_format.dart';
 import 'package:calculator/features/calculator/presentation/calculator_controller.dart';
@@ -89,14 +90,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
       onLongKey: _longPress,
     );
 
-    final moreMenu = PopupMenuButton<String>(
-      key: const Key('more_menu'),
-      tooltip: l.more,
-      onSelected: (_) => context.push(Routes.settings),
-      itemBuilder: (_) => [
-        PopupMenuItem(value: 'settings', child: Text(l.settings)),
-      ],
-    );
+    const moreMenu = MoreMenu();
     final historyButton = IconButton(
       key: const Key('open_history'),
       tooltip: l.history,
@@ -165,7 +159,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     } else {
       body = Column(
         children: [
-          Align(alignment: Alignment.centerRight, child: moreMenu),
+          const Align(alignment: Alignment.centerRight, child: moreMenu),
           Expanded(flex: 4, child: display),
           Row(
             children: [

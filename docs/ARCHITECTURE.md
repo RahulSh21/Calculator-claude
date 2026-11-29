@@ -34,6 +34,7 @@ A cross-platform (Android + iOS) app installed and shown on the home screen as *
 | Crypto | libsodium (`sodium_libs`) | XChaCha20-Poly1305 / AES-256-GCM, Argon2id, audited |
 | Secure key storage | Android Keystore (StrongBox if available), iOS Keychain + Secure Enclave | Hardware-backed device key |
 | Math | `decimal` / `rational` packages + own parser | Arbitrary precision, no `eval` |
+| Currency rates | ExchangeRate-API open access (`open.er-api.com`, no key, daily) | Free, ~160 currencies incl. INR/AED; attribution shown; cached 12 h |
 | OCR | Google ML Kit Text Recognition (on-device) | Camera math, document scan fields |
 | Speech | Platform recognisers via `speech_to_text` (on-device where available) | Voice input, no audio leaves the phone |
 | Backend | Supabase (Auth, Postgres, Storage, Edge Functions), region **ap-south-1 (Mumbai)** | Row-level security, India data residency, can self-host later |
