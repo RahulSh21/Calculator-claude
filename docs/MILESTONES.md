@@ -1,5 +1,7 @@
 # Calculator — Milestones & Roadmap
 
+Order of work: M0 → M8, then **M12**, then M9 → M11, then M13. (M12 keeps its number; it was moved forward.)
+
 Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
 Each milestone = one feature branch → one Pull Request into `develop` → tagged release when merged to `main`.
@@ -13,8 +15,8 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 |---|---|---|
 | **v0.1 – Calculator alpha** | M0–M3 | Basic, scientific, converter, all calculator extras incl. voice (English, Hindi, Hinglish) |
 | **v0.5 – Vault beta** | M4–M8 | Accounts, encrypted vault, notes, passwords, browser, documents & contacts, protection features |
+| **v0.6 – Voice languages** | M12 | More Indian languages for voice input (moved before launch, after M8) |
 | **v1.0 – Public launch** | M9–M11 | Paid cloud backup, device transfer, payments, store launch |
-| **v1.1 – Voice languages** | M12 | More Indian languages for voice input |
 | **v2.0 – Secure Chat** | M13 | Telegram inside the vault, disguised notifications, paid message printing |
 
 ---
@@ -71,10 +73,10 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [x] Everyday: age, date difference / add-subtract days, BMI, percentage change
 - [x] Programmer mode: BIN/OCT/DEC/HEX + bitwise AND, OR, XOR, NOT, shifts
 - [x] Graphing: up to 3 functions, pinch-zoom, pan, trace
-- [ ] Camera math: on-device ML Kit text recognition → confirm expression → solve
-- [ ] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
+- [x] Camera math: on-device ML Kit text recognition → confirm expression → solve
+- [x] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
 - [ ] Home-screen widget (Android App Widget + iOS WidgetKit)
-- [ ] Mic / camera permission asked **only when the user taps the mic / camera button** (calculator features, not vault)
+- [x] Mic / camera permission asked **only when the user taps the mic / camera button** (calculator features, not vault)
 - [x] Golden tests for financial formulas against known bank calculators
 
 **Done when:** internal testers use it as a daily calculator for one week with no crash.
@@ -145,6 +147,14 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 
 ---
 
+## M12 — More voice languages ⬜
+**Branch:** `feat/m12-voice-languages` · **Tag:** `v0.6.0` (built right after M8, before payments)
+
+- [ ] Add grammars for Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi (one PR per language is fine)
+- [ ] Language auto-detect or picker; fall back to typed input when the device has no recogniser for that language
+
+---
+
 ## M9 — Cloud backup, device transfer & payments ⬜
 **Branch:** `feat/m9-cloud-payments` · **Tag:** `v0.8.0`
 
@@ -178,14 +188,6 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [ ] Closed beta feedback fixed
 - [ ] Submitted to App Store and Google Play, approved, released
 - [ ] Crash monitoring live (user data scrubbed), support email & grievance contact live
-
----
-
-## M12 — More voice languages ⬜
-**Branch:** `feat/m12-voice-languages` · **Tag:** `v1.1.0`
-
-- [ ] Add grammars for Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi (one PR per language is fine)
-- [ ] Language auto-detect or picker; fall back to typed input when the device has no recogniser for that language
 
 ---
 

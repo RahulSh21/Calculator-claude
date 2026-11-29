@@ -65,7 +65,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21" # AGP 9 lint needs Java 21 APIs; the app itself targets Java 17
           cache: gradle
       - uses: subosito/flutter-action@v2
         with:

@@ -13,7 +13,7 @@ A cross-platform (Android + iOS) app installed and shown on the home screen as *
 - **Paid services:** encrypted cloud backup, device transfer and (v2.0) printing of messages.
 - **Platforms:** Android 8.0+ (API 26) and iOS 15+, one Flutter codebase.
 - **Settings:** calculator settings (theme, number format, haptics) are always visible; vault settings appear only inside the vault — vault key, PIN, decoy PIN, biometrics, auto-lock, intruder selfie, shake to close, A4 print toggle, backup, subscription, Recovery Key, devices, delete account, privacy policy, terms.
-- **Later releases** (M12 voice languages, M13 Secure Chat) are built only when the owner asks. Secure Chat is a Telegram client only: no WhatsApp cloning, no SMS features.
+- **Voice languages (M12)** are built right after the vault (M8), before payments and launch. **Secure Chat (M13, v2.0)** is built only when the owner asks. Secure Chat is a Telegram client only: no WhatsApp cloning, no SMS features.
 
 ## 2. Design principles
 
@@ -35,8 +35,8 @@ A cross-platform (Android + iOS) app installed and shown on the home screen as *
 | Secure key storage | Android Keystore (StrongBox if available), iOS Keychain + Secure Enclave | Hardware-backed device key |
 | Math | `decimal` / `rational` packages + own parser | Arbitrary precision, no `eval` |
 | Currency rates | ExchangeRate-API open access (`open.er-api.com`, no key, daily) | Free, ~160 currencies incl. INR/AED; attribution shown; cached 12 h |
-| OCR | Google ML Kit Text Recognition (on-device) | Camera math, document scan fields |
-| Speech | Platform recognisers via `speech_to_text` (on-device where available) | Voice input, no audio leaves the phone |
+| OCR | Google ML Kit Text Recognition (on-device), via `google_mlkit_text_recognition`; on iOS the ML Kit binaries come through the community Swift package `d-date/google-mlkit-swiftpm` | Camera math, document scan fields; photo deleted right after reading |
+| Speech | Platform recognisers via `speech_to_text`, forced on-device (`onDevice: true`) | Voice input, no audio leaves the phone; languages without an offline model fall back to typing |
 | Backend | Supabase (Auth, Postgres, Storage, Edge Functions), region **ap-south-1 (Mumbai)** | Row-level security, India data residency, can self-host later |
 | Payments | RevenueCat over StoreKit 2 + Google Play Billing | Mandatory store billing, server-side receipts, webhooks |
 | Push (later) | FCM (Android), APNs (iOS) | Telegram push registration |
@@ -288,7 +288,7 @@ sequenceDiagram
 - Uses the phone's speech recogniser, on-device where available; audio never goes to our server.
 - Recognised text → language grammar → normalised expression (e.g. "ढाई सौ लीटर को गैलन में" → `250 L → gal`).
 - **Launch (v0.1): English, Hindi, Hinglish.** Grammars live in `assets/voice/grammars/*.json` behind a `VoiceGrammar` interface.
-- **v1.1:** more Indian languages, each added as a grammar file + tests. If the phone has no recogniser for a language, the mic button explains and falls back to typing.
+- **M12 (v0.6, after M8):** more Indian languages, each added as a grammar file + tests. If the phone has no recogniser for a language, the mic button explains and falls back to typing.
 
 ## 13. Permissions (just-in-time)
 

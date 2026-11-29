@@ -204,6 +204,20 @@ class ConverterController extends Notifier<ConverterState> {
 
   void selectCategory(String id) => _set(state.copyWith(categoryId: id));
 
+  /// Opens a conversion (from voice input).
+  void open({
+    required String category,
+    required String from,
+    required String to,
+    required String input,
+  }) => _set(
+    state.copyWith(
+      categoryId: category,
+      pairs: {...state.pairs, category: (from, to)},
+      input: input,
+    ),
+  );
+
   void setInput(String text) => _set(state.copyWith(input: text));
 
   void setFrom(UnitCategory c, String unitId) {

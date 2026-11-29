@@ -10,7 +10,7 @@ The design is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and the roadmap 
 ## Requirements
 
 - Flutter **3.50.1** (stable), Dart 3.14
-- Android: Android Studio / Android SDK, JDK 17
+- Android: Android Studio / Android SDK, JDK 21 (the build tools need it; the app targets Java 17)
 - iOS: Xcode 26+, CocoaPods
 
 ## Flavors

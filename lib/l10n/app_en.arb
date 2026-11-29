@@ -258,5 +258,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "voiceInput": "Voice input",
+  "cameraMath": "Scan maths with the camera",
+  "listening": "Listening…",
+  "speakNow": "Say a calculation, e.g. “12 times 5” or “250 litres to gallons”",
+  "voiceNotUnderstood": "Didn't catch a calculation. Try again or type it instead.",
+  "voiceUnavailable": "Voice input isn't available offline for this language on this phone. Download it in your phone's speech settings, or type instead.",
+  "tryAgain": "Try again",
+  "use": "Use",
+  "heard": "Heard: “{text}”",
+  "@heard": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "noMathFound": "Couldn't find any maths in the photo.",
+  "checkExpression": "Check the expression",
+  "otherLines": "Other lines found"
 }

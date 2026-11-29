@@ -194,6 +194,9 @@ class CalculatorController extends Notifier<CalculatorState> {
   /// Loads an expression from history.
   void reuse(HistoryEntry entry) => _setTokens(entry.tokens);
 
+  /// Loads an expression from voice or camera input.
+  void load(List<String> tokens) => _setTokens(tokens);
+
   /// The value to copy: the result, else the live preview.
   Value? get copyableValue => state.result ?? state.preview;
 

@@ -70,8 +70,8 @@ flowchart TB
   DATEPICK["Date picker"]:::overlay
   PROG["Programmer: BIN/OCT/DEC/HEX, bitwise"]:::built
   GRAPH["Graph: up to 3 functions<br/>pinch · pan · trace"]:::built
-  CAM["Camera math: scan → confirm → solve"]:::planned
-  VOICE["Voice input: speak → confirm → solve"]:::planned
+  CAM["Camera math: photo → check / edit<br/>expression → use"]:::built
+  VOICE["Voice input: English / हिन्दी / Hinglish<br/>speak → preview → use"]:::built
   WIDGET["Home-screen widget (M3)"]:::planned
 
   CALC -- "Σ icon" --> SCI
@@ -99,6 +99,7 @@ flowchart TB
   CALC -- "mic button<br/>(asks mic permission first time)" --> VOICE
   CAM -- "use result" --> CALC
   VOICE -- "use result" --> CALC
+  VOICE -- "use conversion" --> CONV
   WIDGET -- "tap" --> CALC
 ```
 
@@ -114,8 +115,8 @@ flowchart TB
 | Tools list | `/tools` | Tools tab | 🟢 M3a |
 | Money / everyday tools | `/tools/emi`, `/gst`, `/discount`, `/tip`, `/sip`, `/fd`, `/rd`, `/interest`, `/age`, `/dates`, `/bmi`, `/percent` | Tap a tool | 🟢 M3a |
 | Programmer, graph | `/tools/programmer`, `/tools/graph` | Tap a tool | 🟢 M3b |
-| Camera math | `/camera` | Camera button | ⚪ M3 |
-| Voice input | (sheet) | Mic button | ⚪ M3 |
+| Camera math | (system camera, then a sheet on `/`) | Camera button on the calculator | 🟢 M3c |
+| Voice input | (sheet on `/`) | Mic button on the calculator | 🟢 M3c |
 
 No public screen ever shows login, vault, PIN, permissions (except mic/camera when tapped) or a paywall.
 
