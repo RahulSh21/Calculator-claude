@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.0.3] — M2 Unit converter
 
+### Changed
+- CI runs only analyze, tests and one Android build on pull requests; all flavors and iOS run on pushes to `main` or on demand, and docs-only changes skip CI (saves free Actions minutes).
+
 ### Added
 - Converter tab next to Calculator (bottom bar in portrait, side rail in landscape); each tab keeps its state.
 - 13 categories, 117 units defined in `assets/units/units.json` (add units without code changes): length, area (incl. guntha, cent), volume (US / UK gallons), weight (incl. tola, quintal), temperature, speed, time, data (1000 and 1024), pressure, energy, power (incl. AC tonnage), fuel economy (km/L, L/100 km, mpg US / UK), angle.
