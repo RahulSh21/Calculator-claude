@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Changed
+- Android CI builds use JDK 21 (lint in AGP 9 needs it).
 - M12 (more voice languages) moved forward: it is now built right after M8, before payments, and tagged v0.6.0.
 
 ### Added — M3c Camera math and voice input
