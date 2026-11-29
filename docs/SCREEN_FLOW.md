@@ -20,7 +20,7 @@ flowchart LR
     HIST["History"]:::built
     SET["Settings<br/>(calculator only)"]:::built
     CONV["Converter"]:::built
-    TOOLS["Tools (M3)"]:::planned
+    TOOLS["Tools"]:::built
   end
 
   subgraph HIDDEN["Hidden side — vault"]
@@ -64,9 +64,10 @@ flowchart TB
   CONV["Converter<br/>categories · from/to · swap · favourites"]:::built
   PICK["Unit picker<br/>search"]:::overlay
   CUR["Currency<br/>live rates · 'last updated'"]:::built
-  TOOLS["Tools (M3)"]:::planned
-  FIN["Financial: EMI, GST, SIP, FD, RD, interest, tip"]:::planned
-  EVERY["Everyday: age, dates, BMI, % change"]:::planned
+  TOOLS["Tools tab<br/>list of tools"]:::built
+  FIN["Money: EMI + schedule, GST, discount,<br/>tip, SIP, FD, RD, interest"]:::built
+  EVERY["Everyday: age, dates, BMI, % change"]:::built
+  DATEPICK["Date picker"]:::overlay
   PROG["Programmer: BIN/OCT/DEC/HEX, bitwise"]:::planned
   GRAPH["Graph: up to 3 functions"]:::planned
   CAM["Camera math: scan → confirm → solve"]:::planned
@@ -91,7 +92,10 @@ flowchart TB
   PICK -- "choose unit" --> CONV
   CONV -- "⋮ → Settings" --> SET
   CALC <-->|"Tools tab"| TOOLS
-  TOOLS --> FIN & EVERY & PROG & GRAPH
+  TOOLS -- "tap a tool" --> FIN & EVERY
+  TOOLS --> PROG & GRAPH
+  EVERY -- "tap a date" --> DATEPICK
+  FIN -- "back" --> TOOLS
   CALC -- "camera button<br/>(asks camera permission first time)" --> CAM
   CALC -- "mic button<br/>(asks mic permission first time)" --> VOICE
   CAM -- "use result" --> CALC
@@ -108,7 +112,9 @@ flowchart TB
 | Settings | `/settings` | ⋮ → Settings | 🟢 M1 |
 | Converter | `/converter` | Converter tab (bottom bar in portrait, side rail in landscape) | 🟢 M2 |
 | Unit picker | (sheet on `/converter`) | Tap the From or To unit | 🟢 M2 |
-| Tools | `/tools/...` | Tools tab | ⚪ M3 |
+| Tools list | `/tools` | Tools tab | 🟢 M3a |
+| Money / everyday tools | `/tools/emi`, `/gst`, `/discount`, `/tip`, `/sip`, `/fd`, `/rd`, `/interest`, `/age`, `/dates`, `/bmi`, `/percent` | Tap a tool | 🟢 M3a |
+| Programmer, graph | `/tools/...` | Tap a tool | ⚪ M3b |
 | Camera math | `/camera` | Camera button | ⚪ M3 |
 | Voice input | (sheet) | Mic button | ⚪ M3 |
 
@@ -225,6 +231,6 @@ Every vault screen: screenshots blocked (Android) / hidden (iOS), no analytics, 
 | `/history` | History | — |
 | `/settings` | Calculator settings | — |
 | `/converter` | Converter | — |
-| `/tools/:tool` | Tools (M3) | — |
+| `/tools`, `/tools/:tool` | Tools list and each tool | unknown tool → `/tools` |
 | `/vault/setup/:step` | Setup wizard (M4) | only from the long-press gesture, only while no vault exists |
 | `/vault/...` | All vault screens (M4+) | `redirect` to `/` unless the lock state is *unlocked* |

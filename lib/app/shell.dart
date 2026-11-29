@@ -26,6 +26,7 @@ class AppShell extends StatelessWidget {
         'calculator',
       ),
       (Icons.swap_horiz, Icons.swap_horiz, l.tabConverter, 'converter'),
+      (Icons.handyman_outlined, Icons.handyman, l.tabTools, 'tools'),
     ];
 
     if (size.width > size.height) {

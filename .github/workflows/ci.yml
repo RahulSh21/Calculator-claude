@@ -44,6 +44,8 @@ jobs:
         run: tool/check_coverage.sh coverage/lcov.info lib/features/calculator/domain/ 95
       - name: Coverage gate (unit conversions + currency ≥ 95%)
         run: tool/check_coverage.sh coverage/lcov.info lib/features/converter/domain/ 95
+      - name: Coverage gate (financial + everyday formulas ≥ 95%)
+        run: tool/check_coverage.sh coverage/lcov.info lib/features/tools/domain/ 95
       - uses: actions/upload-artifact@v4
         with:
           name: coverage

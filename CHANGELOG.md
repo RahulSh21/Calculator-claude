@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — M3a Tools tab: money and everyday
+- Tools tab (third tab) with 12 tools; inputs are remembered between runs (dates of birth are never saved).
+- Money: loan EMI with yearly / monthly repayment schedule, GST add / remove with CGST + SGST and quick rates, discount (+ extra discount), tip & split, SIP, fixed deposit (any compounding, years + months), recurring deposit (quarterly compounding), simple / compound interest.
+- Everyday: exact age and days to next birthday (29 Feb handled), days between dates and add / subtract days, BMI with WHO categories, % change.
+- Golden tests against published calculator results (e.g. ₹10 L at 8.5% for 20 y → ₹8,678.23 EMI; ₹5,000/month SIP at 12% for 10 y → ₹11,61,695.38; ₹1 L FD at 7% quarterly → ₹1,07,185.90), re-derived with 50-digit Python.
+- Money amounts use the chosen number format with two decimals.
+
 ## [0.0.3] — M2 Unit converter
 
 ### Changed
