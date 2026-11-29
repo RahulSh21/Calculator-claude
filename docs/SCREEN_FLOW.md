@@ -68,8 +68,8 @@ flowchart TB
   FIN["Money: EMI + schedule, GST, discount,<br/>tip, SIP, FD, RD, interest"]:::built
   EVERY["Everyday: age, dates, BMI, % change"]:::built
   DATEPICK["Date picker"]:::overlay
-  PROG["Programmer: BIN/OCT/DEC/HEX, bitwise"]:::planned
-  GRAPH["Graph: up to 3 functions"]:::planned
+  PROG["Programmer: BIN/OCT/DEC/HEX, bitwise"]:::built
+  GRAPH["Graph: up to 3 functions<br/>pinch · pan · trace"]:::built
   CAM["Camera math: scan → confirm → solve"]:::planned
   VOICE["Voice input: speak → confirm → solve"]:::planned
   WIDGET["Home-screen widget (M3)"]:::planned
@@ -92,8 +92,7 @@ flowchart TB
   PICK -- "choose unit" --> CONV
   CONV -- "⋮ → Settings" --> SET
   CALC <-->|"Tools tab"| TOOLS
-  TOOLS -- "tap a tool" --> FIN & EVERY
-  TOOLS --> PROG & GRAPH
+  TOOLS -- "tap a tool" --> FIN & EVERY & PROG & GRAPH
   EVERY -- "tap a date" --> DATEPICK
   FIN -- "back" --> TOOLS
   CALC -- "camera button<br/>(asks camera permission first time)" --> CAM
@@ -114,7 +113,7 @@ flowchart TB
 | Unit picker | (sheet on `/converter`) | Tap the From or To unit | 🟢 M2 |
 | Tools list | `/tools` | Tools tab | 🟢 M3a |
 | Money / everyday tools | `/tools/emi`, `/gst`, `/discount`, `/tip`, `/sip`, `/fd`, `/rd`, `/interest`, `/age`, `/dates`, `/bmi`, `/percent` | Tap a tool | 🟢 M3a |
-| Programmer, graph | `/tools/...` | Tap a tool | ⚪ M3b |
+| Programmer, graph | `/tools/programmer`, `/tools/graph` | Tap a tool | 🟢 M3b |
 | Camera math | `/camera` | Camera button | ⚪ M3 |
 | Voice input | (sheet) | Mic button | ⚪ M3 |
 

@@ -12,6 +12,11 @@ final class ValueNode extends Node {
 
 enum Constant { pi, e }
 
+/// The graph variable `x`.
+final class VariableNode extends Node {
+  const new();
+}
+
 final class ConstantNode extends Node {
   const new(this.constant);
   final Constant constant;

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added — M3b Programmer mode and graphing
+- Programmer: HEX / DEC / OCT / BIN shown together (tap one to type in it), 8/16/32/64-bit words, signed (two's complement) or unsigned, AND, OR, XOR, NOT, <<, >> (arithmetic when signed), + − × ÷ MOD with wrap-around like a CPU register.
+- Graph: up to 3 functions of x (e.g. `x^2 − 2x + 1`, `sin(x)`, `sqrt(x)`), pinch to zoom, drag to pan, touch-and-hold to trace values, DEG/RAD, reset view; asymptotes (e.g. `tan(x)`) aren't joined.
+- The expression parser understands the graph variable `x`; plotting uses a fast double evaluator over the same expression tree.
+
 ### Added — M3a Tools tab: money and everyday
 - Tools tab (third tab) with 12 tools; inputs are remembered between runs (dates of birth are never saved).
 - Money: loan EMI with yearly / monthly repayment schedule, GST add / remove with CGST + SGST and quick rates, discount (+ extra discount), tip & split, SIP, fixed deposit (any compounding, years + months), recurring deposit (quarterly compounding), simple / compound interest.

@@ -69,8 +69,8 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 
 - [x] Financial: EMI/loan + amortization table, GST inclusive/exclusive, discount, tip & bill split, SIP, FD, RD, simple & compound interest
 - [x] Everyday: age, date difference / add-subtract days, BMI, percentage change
-- [ ] Programmer mode: BIN/OCT/DEC/HEX + bitwise AND, OR, XOR, NOT, shifts
-- [ ] Graphing: up to 3 functions, pinch-zoom, pan, trace
+- [x] Programmer mode: BIN/OCT/DEC/HEX + bitwise AND, OR, XOR, NOT, shifts
+- [x] Graphing: up to 3 functions, pinch-zoom, pan, trace
 - [ ] Camera math: on-device ML Kit text recognition → confirm expression → solve
 - [ ] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
 - [ ] Home-screen widget (Android App Widget + iOS WidgetKit)

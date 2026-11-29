@@ -52,7 +52,8 @@ abstract final class Tokenizer {
   static final RegExp _ignored = RegExp(r'[\s,_   =]');
   static final RegExp _number = RegExp(r'^(\d+\.?\d*|\.\d+)(E[-−]?\d+)?');
 
-  static List<String>? tokenize(String input) {
+  /// With [variable], `x` is the graph variable instead of a times sign.
+  static List<String>? tokenize(String input, {bool variable = false}) {
     if (input.length > maxInputLength) return null;
     final s = input.replaceAll(_ignored, '').replaceAll('**', '^');
     if (s.isEmpty) return null;
@@ -72,7 +73,9 @@ abstract final class Tokenizer {
         i += word.length;
         continue;
       }
-      final symbol = _symbols[s[i]];
+      final symbol = variable && (s[i] == 'x' || s[i] == 'X')
+          ? Tok.variable
+          : _symbols[s[i]];
       if (symbol == null) return null;
       out.add(symbol);
       i++;
