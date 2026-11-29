@@ -200,5 +200,15 @@
   "newValue": "नया मान",
   "change": "बदलाव",
   "difference": "अंतर",
-  "pickDate": "तारीख़ चुनें"
+  "pickDate": "तारीख़ चुनें",
+  "toolsMaths": "गणित",
+  "toolProgrammer": "प्रोग्रामर",
+  "toolProgrammerSub": "BIN, OCT, DEC, HEX और बिटवाइज़",
+  "toolGraph": "ग्राफ़",
+  "toolGraphSub": "3 तक फ़ंक्शन प्लॉट करें",
+  "signed": "साइन्ड",
+  "graphHint": "जैसे x^2 − 2x + 1, sin(x), sqrt(x)",
+  "resetView": "व्यू रीसेट करें",
+  "traceHint": "मान देखने के लिए दबाकर रखें · खिसकाने के लिए खींचें · ज़ूम के लिए पिंच करें",
+  "functionLabel": "फ़ंक्शन {n}"
 }

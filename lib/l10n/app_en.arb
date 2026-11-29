@@ -241,5 +241,22 @@
   "newValue": "New value",
   "change": "Change",
   "difference": "Difference",
-  "pickDate": "Pick a date"
+  "pickDate": "Pick a date",
+  "toolsMaths": "Maths",
+  "toolProgrammer": "Programmer",
+  "toolProgrammerSub": "BIN, OCT, DEC, HEX and bitwise",
+  "toolGraph": "Graph",
+  "toolGraphSub": "Plot up to 3 functions",
+  "signed": "Signed",
+  "graphHint": "e.g. x^2 − 2x + 1, sin(x), sqrt(x)",
+  "resetView": "Reset view",
+  "traceHint": "Touch and hold to trace · drag to move · pinch to zoom",
+  "functionLabel": "Function {n}",
+  "@functionLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

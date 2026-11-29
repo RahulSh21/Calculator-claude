@@ -42,9 +42,22 @@ void main() {
     await pumpApp(tester);
     await tester.tap(find.byKey(const Key('tab_tools')));
     await tester.pumpAndSettle();
+    final list = find
+        .descendant(
+          of: find.byKey(const Key('tools_list')),
+          matching: find.byType(Scrollable),
+        )
+        .first;
     for (final t in ToolId.values) {
-      expect(find.byKey(Key('tool_${t.name}')), findsOneWidget, reason: t.name);
+      await tester.scrollUntilVisible(
+        find.byKey(Key('tool_${t.name}')),
+        150,
+        scrollable: list,
+      );
     }
+    // Back to the top, then open a tool by tapping it.
+    await tester.fling(list, const Offset(0, 3000), 5000);
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tool_gst')));
     await tester.pumpAndSettle();
     expect(find.text('Add GST'), findsOneWidget);

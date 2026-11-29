@@ -20,6 +20,9 @@ abstract final class Tok {
   static const pi = 'π';
   static const e = 'e';
 
+  /// The graph variable. Never produced by the calculator keypad.
+  static const variable = 'x';
+
   static const exactValuePrefix = '§';
   static const approxValuePrefix = '≈§';
 
@@ -92,6 +95,7 @@ abstract final class Tok {
       isNumber(t) ||
       isValue(t) ||
       constants.contains(t) ||
+      t == variable ||
       t == open ||
       isFunction(t);
 
@@ -101,6 +105,7 @@ abstract final class Tok {
       (isNumber(t) && t.endsWith('.')) ||
       isValue(t) ||
       constants.contains(t) ||
+      t == variable ||
       t == close ||
       postfix.contains(t);
 

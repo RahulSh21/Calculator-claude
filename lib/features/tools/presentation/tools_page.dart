@@ -1,11 +1,13 @@
 import 'package:calculator/app/more_menu.dart';
 import 'package:calculator/features/tools/presentation/everyday_tools.dart';
+import 'package:calculator/features/tools/presentation/graph_page.dart';
 import 'package:calculator/features/tools/presentation/money_tools.dart';
+import 'package:calculator/features/tools/presentation/programmer_page.dart';
 import 'package:calculator/l10n/gen/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum ToolGroup { money, everyday }
+enum ToolGroup { money, maths, everyday }
 
 /// Every tool on the Tools tab. Route: `/tools/<name>`.
 enum ToolId {
@@ -17,10 +19,12 @@ enum ToolId {
   fd(ToolGroup.money, Icons.savings_outlined),
   rd(ToolGroup.money, Icons.event_repeat_outlined),
   interest(ToolGroup.money, Icons.percent),
+  programmer(ToolGroup.maths, Icons.memory),
+  graph(ToolGroup.maths, Icons.show_chart),
   age(ToolGroup.everyday, Icons.cake_outlined),
   dates(ToolGroup.everyday, Icons.date_range_outlined),
   bmi(ToolGroup.everyday, Icons.monitor_weight_outlined),
-  percent(ToolGroup.everyday, Icons.show_chart);
+  percent(ToolGroup.everyday, Icons.trending_flat);
 
   new(this.group, this.icon);
 
@@ -36,6 +40,8 @@ enum ToolId {
     fd => (l.toolFd, l.toolFdSub),
     rd => (l.toolRd, l.toolRdSub),
     interest => (l.toolInterest, l.toolInterestSub),
+    programmer => (l.toolProgrammer, l.toolProgrammerSub),
+    graph => (l.toolGraph, l.toolGraphSub),
     age => (l.toolAge, l.toolAgeSub),
     dates => (l.toolDates, l.toolDatesSub),
     bmi => (l.toolBmi, l.toolBmiSub),
@@ -51,6 +57,8 @@ enum ToolId {
     fd => const FdPage(),
     rd => const RdPage(),
     interest => const InterestPage(),
+    programmer => const ProgrammerPage(),
+    graph => const GraphPage(),
     age => const AgePage(),
     dates => const DatesPage(),
     bmi => const BmiPage(),
@@ -111,6 +119,7 @@ class ToolsPage extends StatelessWidget {
                 key: const Key('tools_list'),
                 children: [
                   section(l.toolsMoney, ToolGroup.money),
+                  section(l.toolsMaths, ToolGroup.maths),
                   section(l.toolsEveryday, ToolGroup.everyday),
                 ],
               ),
