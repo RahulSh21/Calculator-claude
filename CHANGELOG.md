@@ -6,6 +6,28 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.0.3] — M2 Unit converter
+
+### Changed
+- CI skips docs-only changes and no longer re-runs on merges into `develop`.
+- `tool/local_ci.sh` runs the CI checks locally (`--ios` adds an unsigned iOS build).
+
+### Added
+- Converter tab next to Calculator (bottom bar in portrait, side rail in landscape); each tab keeps its state.
+- 13 categories, 117 units defined in `assets/units/units.json` (add units without code changes): length, area (incl. guntha, cent), volume (US / UK gallons), weight (incl. tola, quintal), temperature, speed, time, data (1000 and 1024), pressure, energy, power (incl. AC tonnage), fuel economy (km/L, L/100 km, mpg US / UK), angle.
+- Exact conversions: factors are exact decimals or fractions (°F uses 5/9), so 212 °F = 100 °C exactly.
+- Currency with live rates from ExchangeRate-API (no key), cached for offline use and refreshed when older than 12 hours; "Rates updated …" / "Offline — rates from …" label and attribution.
+- Convert as you type, swap (carries the result over), unit picker with search, all-units list, favourite pairs as chips, long-press to copy.
+- Every unit is checked against an independent equivalence (e.g. 1 acre = 43,560 ft²); CI coverage gate for the converter domain (≥ 95%).
+- Android release builds declare the INTERNET permission (install-time, no prompt).
+
+### Added
+- `docs/SCREEN_FLOW.md`: every screen and what you tap to move between them.
+- PR titles are fixed automatically from the branch name; work branches opened against `main` are rejected.
+
+### Removed
+- `docs/PROMPT.md` (its remaining requirements moved into ARCHITECTURE.md §1).
+
 ## [0.0.2] — M1 Basic & scientific calculator
 
 ### Added

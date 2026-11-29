@@ -11,6 +11,9 @@ A cross-platform (Android + iOS) app installed and shown on the home screen as *
 - **Public side:** a full calculator (basic, scientific, converter, financial and everyday tools, programmer mode, graphing, camera math, voice input, widget). No login, no permissions at install, no paywall.
 - **Hidden side (vault):** an end-to-end encrypted private space for files, notes, passwords, ID documents, hidden contacts and a secret browser, opened by typing a PIN on the keypad and pressing the vault key — **"−" by default**, changeable by the user in vault settings. Later (v2.0) it also hosts **Secure Chat (Telegram)**.
 - **Paid services:** encrypted cloud backup, device transfer and (v2.0) printing of messages.
+- **Platforms:** Android 8.0+ (API 26) and iOS 15+, one Flutter codebase.
+- **Settings:** calculator settings (theme, number format, haptics) are always visible; vault settings appear only inside the vault — vault key, PIN, decoy PIN, biometrics, auto-lock, intruder selfie, shake to close, A4 print toggle, backup, subscription, Recovery Key, devices, delete account, privacy policy, terms.
+- **Later releases** (M12 voice languages, M13 Secure Chat) are built only when the owner asks. Secure Chat is a Telegram client only: no WhatsApp cloning, no SMS features.
 
 ## 2. Design principles
 
@@ -31,6 +34,7 @@ A cross-platform (Android + iOS) app installed and shown on the home screen as *
 | Crypto | libsodium (`sodium_libs`) | XChaCha20-Poly1305 / AES-256-GCM, Argon2id, audited |
 | Secure key storage | Android Keystore (StrongBox if available), iOS Keychain + Secure Enclave | Hardware-backed device key |
 | Math | `decimal` / `rational` packages + own parser | Arbitrary precision, no `eval` |
+| Currency rates | ExchangeRate-API open access (`open.er-api.com`, no key, daily) | Free, ~160 currencies incl. INR/AED; attribution shown; cached 12 h |
 | OCR | Google ML Kit Text Recognition (on-device) | Camera math, document scan fields |
 | Speech | Platform recognisers via `speech_to_text` (on-device where available) | Voice input, no audio leaves the phone |
 | Backend | Supabase (Auth, Postgres, Storage, Edge Functions), region **ap-south-1 (Mumbai)** | Row-level security, India data residency, can self-host later |
@@ -124,7 +128,7 @@ android/  ios/            # native code: autofill service, credential provider,
 supabase/
   migrations/  functions/  policies/
 docs/
-  ARCHITECTURE.md  MILESTONES.md  PROMPT.md
+  ARCHITECTURE.md  MILESTONES.md  SCREEN_FLOW.md
 test/  integration_test/
 ```
 

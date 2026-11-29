@@ -86,7 +86,7 @@ lib/
   l10n/       en, hi (.arb); generated code goes to l10n/gen (git-ignored)
 assets/       units, voice grammars
 supabase/     migrations, functions, policies
-docs/         ARCHITECTURE.md, MILESTONES.md, PROMPT.md
+docs/         ARCHITECTURE.md, MILESTONES.md, SCREEN_FLOW.md
 ```
 
 ## Git workflow

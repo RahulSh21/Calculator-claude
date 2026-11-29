@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "notes": "factor converts 1 unit to the category base (base = value × factor + offset). Factors are exact decimals or fractions 'a/b'; 'pi' is allowed. inverse: base = factor ÷ value. default: the [from, to] pair shown first. Sources: SI / NIST SP 811, international yard and pound (1959), US and Imperial gallon definitions.",
+  "categories": [
+    {
+      "id": "length",
+      "name": { "en": "Length", "hi": "लंबाई" },
+      "icon": "straighten",
+      "base": "m",
+      "default": ["km", "mi"],
+      "units": [
+        { "id": "mm", "symbol": "mm", "name": { "en": "Millimetre", "hi": "मिलीमीटर" }, "factor": "0.001" },
+        { "id": "cm", "symbol": "cm", "name": { "en": "Centimetre", "hi": "सेंटीमीटर" }, "factor": "0.01" },
+        { "id": "m", "symbol": "m", "name": { "en": "Metre", "hi": "मीटर" }, "factor": "1" },
+        { "id": "km", "symbol": "km", "name": { "en": "Kilometre", "hi": "किलोमीटर" }, "factor": "1000" },
+        { "id": "in", "symbol": "in", "name": { "en": "Inch", "hi": "इंच" }, "factor": "0.0254" },
+        { "id": "ft", "symbol": "ft", "name": { "en": "Foot", "hi": "फ़ुट" }, "factor": "0.3048" },
+        { "id": "yd", "symbol": "yd", "name": { "en": "Yard (gaj)", "hi": "गज" }, "factor": "0.9144" },
+        { "id": "mi", "symbol": "mi", "name": { "en": "Mile", "hi": "मील" }, "factor": "1609.344" },
+        { "id": "nmi", "symbol": "nmi", "name": { "en": "Nautical mile", "hi": "समुद्री मील" }, "factor": "1852" },
+        { "id": "um", "symbol": "µm", "name": { "en": "Micrometre", "hi": "माइक्रोमीटर" }, "factor": "0.000001" },
+        { "id": "nm", "symbol": "nm", "name": { "en": "Nanometre", "hi": "नैनोमीटर" }, "factor": "0.000000001" }
+      ]
+    },
+    {
+      "id": "area",
+      "name": { "en": "Area", "hi": "क्षेत्रफल" },
+      "icon": "square_foot",
+      "base": "m2",
+      "default": ["acre", "ft2"],
+      "units": [
+        { "id": "cm2", "symbol": "cm²", "name": { "en": "Square centimetre", "hi": "वर्ग सेंटीमीटर" }, "factor": "0.0001" },
+        { "id": "m2", "symbol": "m²", "name": { "en": "Square metre", "hi": "वर्ग मीटर" }, "factor": "1" },
+        { "id": "km2", "symbol": "km²", "name": { "en": "Square kilometre", "hi": "वर्ग किलोमीटर" }, "factor": "1000000" },
+        { "id": "ha", "symbol": "ha", "name": { "en": "Hectare", "hi": "हेक्टेयर" }, "factor": "10000" },
+        { "id": "acre", "symbol": "ac", "name": { "en": "Acre", "hi": "एकड़" }, "factor": "4046.8564224" },
+        { "id": "guntha", "symbol": "guntha", "name": { "en": "Guntha", "hi": "गुंठा" }, "factor": "101.17141056" },
+        { "id": "cent", "symbol": "cent", "name": { "en": "Cent", "hi": "सेंट" }, "factor": "40.468564224" },
+        { "id": "in2", "symbol": "in²", "name": { "en": "Square inch", "hi": "वर्ग इंच" }, "factor": "0.00064516" },
+        { "id": "ft2", "symbol": "ft²", "name": { "en": "Square foot", "hi": "वर्ग फ़ुट" }, "factor": "0.09290304" },
+        { "id": "yd2", "symbol": "yd²", "name": { "en": "Square yard (sq. gaj)", "hi": "वर्ग गज" }, "factor": "0.83612736" },
+        { "id": "mi2", "symbol": "mi²", "name": { "en": "Square mile", "hi": "वर्ग मील" }, "factor": "2589988.110336" }
+      ]
+    },
+    {
+      "id": "volume",
+      "name": { "en": "Volume", "hi": "आयतन" },
+      "icon": "water_drop",
+      "base": "L",
+      "default": ["L", "galUS"],
+      "units": [
+        { "id": "mL", "symbol": "mL", "name": { "en": "Millilitre", "hi": "मिलीलीटर" }, "factor": "0.001" },
+        { "id": "L", "symbol": "L", "name": { "en": "Litre", "hi": "लीटर" }, "factor": "1" },
+        { "id": "m3", "symbol": "m³", "name": { "en": "Cubic metre", "hi": "घन मीटर" }, "factor": "1000" },
+        { "id": "cm3", "symbol": "cm³", "name": { "en": "Cubic centimetre", "hi": "घन सेंटीमीटर" }, "factor": "0.001" },
+        { "id": "galUS", "symbol": "gal (US)", "name": { "en": "Gallon (US)", "hi": "गैलन (US)" }, "factor": "3.785411784" },
+        { "id": "galUK", "symbol": "gal (UK)", "name": { "en": "Gallon (UK)", "hi": "गैलन (UK)" }, "factor": "4.54609" },
+        { "id": "qtUS", "symbol": "qt (US)", "name": { "en": "Quart (US)", "hi": "क्वार्ट (US)" }, "factor": "0.946352946" },
+        { "id": "ptUS", "symbol": "pt (US)", "name": { "en": "Pint (US)", "hi": "पाइंट (US)" }, "factor": "0.473176473" },
+        { "id": "ptUK", "symbol": "pt (UK)", "name": { "en": "Pint (UK)", "hi": "पाइंट (UK)" }, "factor": "0.56826125" },
+        { "id": "cupUS", "symbol": "cup (US)", "name": { "en": "Cup (US)", "hi": "कप (US)" }, "factor": "0.2365882365" },
+        { "id": "flozUS", "symbol": "fl oz (US)", "name": { "en": "Fluid ounce (US)", "hi": "फ़्लूइड औंस (US)" }, "factor": "0.0295735295625" },
+        { "id": "flozUK", "symbol": "fl oz (UK)", "name": { "en": "Fluid ounce (UK)", "hi": "फ़्लूइड औंस (UK)" }, "factor": "0.0284130625" },
+        { "id": "tbspUS", "symbol": "tbsp", "name": { "en": "Tablespoon (US)", "hi": "बड़ा चम्मच (US)" }, "factor": "0.01478676478125" },
+        { "id": "tspUS", "symbol": "tsp", "name": { "en": "Teaspoon (US)", "hi": "छोटा चम्मच (US)" }, "factor": "0.00492892159375" },
+        { "id": "ft3", "symbol": "ft³", "name": { "en": "Cubic foot", "hi": "घन फ़ुट" }, "factor": "28.316846592" },
+        { "id": "in3", "symbol": "in³", "name": { "en": "Cubic inch", "hi": "घन इंच" }, "factor": "0.016387064" }
+      ]
+    },
+    {
+      "id": "weight",
+      "name": { "en": "Weight", "hi": "भार" },
+      "icon": "scale",
+      "base": "kg",
+      "default": ["kg", "lb"],
+      "units": [
+        { "id": "mg", "symbol": "mg", "name": { "en": "Milligram", "hi": "मिलीग्राम" }, "factor": "0.000001" },
+        { "id": "g", "symbol": "g", "name": { "en": "Gram", "hi": "ग्राम" }, "factor": "0.001" },
+        { "id": "kg", "symbol": "kg", "name": { "en": "Kilogram", "hi": "किलोग्राम" }, "factor": "1" },
+        { "id": "quintal", "symbol": "q", "name": { "en": "Quintal", "hi": "क्विंटल" }, "factor": "100" },
+        { "id": "t", "symbol": "t", "name": { "en": "Tonne", "hi": "टन" }, "factor": "1000" },
+        { "id": "ct", "symbol": "ct", "name": { "en": "Carat", "hi": "कैरेट" }, "factor": "0.0002" },
+        { "id": "tola", "symbol": "tola", "name": { "en": "Tola", "hi": "तोला" }, "factor": "0.0116638038" },
+        { "id": "oz", "symbol": "oz", "name": { "en": "Ounce", "hi": "औंस" }, "factor": "0.028349523125" },
+        { "id": "lb", "symbol": "lb", "name": { "en": "Pound", "hi": "पाउंड" }, "factor": "0.45359237" },
+        { "id": "st", "symbol": "st", "name": { "en": "Stone", "hi": "स्टोन" }, "factor": "6.35029318" },
+        { "id": "tonUS", "symbol": "ton (US)", "name": { "en": "Short ton (US)", "hi": "शॉर्ट टन (US)" }, "factor": "907.18474" },
+        { "id": "tonUK", "symbol": "ton (UK)", "name": { "en": "Long ton (UK)", "hi": "लॉन्ग टन (UK)" }, "factor": "1016.0469088" }
+      ]
+    },
+    {
+      "id": "temperature",
+      "name": { "en": "Temperature", "hi": "तापमान" },
+      "icon": "thermostat",
+      "base": "K",
+      "default": ["C", "F"],
+      "units": [
+        { "id": "C", "symbol": "°C", "name": { "en": "Celsius", "hi": "सेल्सियस" }, "factor": "1", "offset": "273.15" },
+        { "id": "F", "symbol": "°F", "name": { "en": "Fahrenheit", "hi": "फ़ारेनहाइट" }, "factor": "5/9", "offset": "45967/180" },
+        { "id": "K", "symbol": "K", "name": { "en": "Kelvin", "hi": "केल्विन" }, "factor": "1" },
+        { "id": "R", "symbol": "°R", "name": { "en": "Rankine", "hi": "रैंकिन" }, "factor": "5/9" }
+      ]
+    },
+    {
+      "id": "speed",
+      "name": { "en": "Speed", "hi": "गति" },
+      "icon": "speed",
+      "base": "mps",
+      "default": ["kmh", "mph"],
+      "units": [
+        { "id": "mps", "symbol": "m/s", "name": { "en": "Metre per second", "hi": "मीटर प्रति सेकंड" }, "factor": "1" },
+        { "id": "kmh", "symbol": "km/h", "name": { "en": "Kilometre per hour", "hi": "किलोमीटर प्रति घंटा" }, "factor": "5/18" },
+        { "id": "mph", "symbol": "mph", "name": { "en": "Mile per hour", "hi": "मील प्रति घंटा" }, "factor": "0.44704" },
+        { "id": "kn", "symbol": "kn", "name": { "en": "Knot", "hi": "नॉट" }, "factor": "463/900" },
+        { "id": "fps", "symbol": "ft/s", "name": { "en": "Foot per second", "hi": "फ़ुट प्रति सेकंड" }, "factor": "0.3048" }
+      ]
+    },
+    {
+      "id": "time",
+      "name": { "en": "Time", "hi": "समय" },
+      "icon": "schedule",
+      "base": "s",
+      "default": ["h", "min"],
+      "units": [
+        { "id": "us", "symbol": "µs", "name": { "en": "Microsecond", "hi": "माइक्रोसेकंड" }, "factor": "0.000001" },
+        { "id": "ms", "symbol": "ms", "name": { "en": "Millisecond", "hi": "मिलीसेकंड" }, "factor": "0.001" },
+        { "id": "s", "symbol": "s", "name": { "en": "Second", "hi": "सेकंड" }, "factor": "1" },
+        { "id": "min", "symbol": "min", "name": { "en": "Minute", "hi": "मिनट" }, "factor": "60" },
+        { "id": "h", "symbol": "h", "name": { "en": "Hour", "hi": "घंटा" }, "factor": "3600" },
+        { "id": "day", "symbol": "d", "name": { "en": "Day", "hi": "दिन" }, "factor": "86400" },
+        { "id": "week", "symbol": "wk", "name": { "en": "Week", "hi": "सप्ताह" }, "factor": "604800" },
+        { "id": "month", "symbol": "mo", "name": { "en": "Month (average)", "hi": "महीना (औसत)" }, "factor": "2629746" },
+        { "id": "year", "symbol": "yr", "name": { "en": "Year (average)", "hi": "वर्ष (औसत)" }, "factor": "31556952" }
+      ]
+    },
+    {
+      "id": "data",
+      "name": { "en": "Data", "hi": "डेटा" },
+      "icon": "storage",
+      "base": "B",
+      "default": ["GB", "MB"],
+      "units": [
+        { "id": "bit", "symbol": "bit", "name": { "en": "Bit", "hi": "बिट" }, "factor": "1/8" },
+        { "id": "B", "symbol": "B", "name": { "en": "Byte", "hi": "बाइट" }, "factor": "1" },
+        { "id": "kB", "symbol": "kB", "name": { "en": "Kilobyte (1000)", "hi": "किलोबाइट (1000)" }, "factor": "1000" },
+        { "id": "MB", "symbol": "MB", "name": { "en": "Megabyte (1000²)", "hi": "मेगाबाइट (1000²)" }, "factor": "1000000" },
+        { "id": "GB", "symbol": "GB", "name": { "en": "Gigabyte (1000³)", "hi": "गीगाबाइट (1000³)" }, "factor": "1000000000" },
+        { "id": "TB", "symbol": "TB", "name": { "en": "Terabyte (1000⁴)", "hi": "टेराबाइट (1000⁴)" }, "factor": "1000000000000" },
+        { "id": "KiB", "symbol": "KiB", "name": { "en": "Kibibyte (1024)", "hi": "किबिबाइट (1024)" }, "factor": "1024" },
+        { "id": "MiB", "symbol": "MiB", "name": { "en": "Mebibyte (1024²)", "hi": "मेबिबाइट (1024²)" }, "factor": "1048576" },
+        { "id": "GiB", "symbol": "GiB", "name": { "en": "Gibibyte (1024³)", "hi": "गिबिबाइट (1024³)" }, "factor": "1073741824" },
+        { "id": "TiB", "symbol": "TiB", "name": { "en": "Tebibyte (1024⁴)", "hi": "टेबिबाइट (1024⁴)" }, "factor": "1099511627776" },
+        { "id": "kbit", "symbol": "kbit", "name": { "en": "Kilobit", "hi": "किलोबिट" }, "factor": "125" },
+        { "id": "Mbit", "symbol": "Mbit", "name": { "en": "Megabit", "hi": "मेगाबिट" }, "factor": "125000" },
+        { "id": "Gbit", "symbol": "Gbit", "name": { "en": "Gigabit", "hi": "गीगाबिट" }, "factor": "125000000" }
+      ]
+    },
+    {
+      "id": "pressure",
+      "name": { "en": "Pressure", "hi": "दाब" },
+      "icon": "compress",
+      "base": "Pa",
+      "default": ["bar", "psi"],
+      "units": [
+        { "id": "Pa", "symbol": "Pa", "name": { "en": "Pascal", "hi": "पास्कल" }, "factor": "1" },
+        { "id": "kPa", "symbol": "kPa", "name": { "en": "Kilopascal", "hi": "किलोपास्कल" }, "factor": "1000" },
+        { "id": "MPa", "symbol": "MPa", "name": { "en": "Megapascal", "hi": "मेगापास्कल" }, "factor": "1000000" },
+        { "id": "bar", "symbol": "bar", "name": { "en": "Bar", "hi": "बार" }, "factor": "100000" },
+        { "id": "atm", "symbol": "atm", "name": { "en": "Atmosphere", "hi": "वायुमंडल" }, "factor": "101325" },
+        { "id": "psi", "symbol": "psi", "name": { "en": "Pound per square inch", "hi": "पाउंड प्रति वर्ग इंच" }, "factor": "4.4482216152605/0.00064516" },
+        { "id": "mmHg", "symbol": "mmHg", "name": { "en": "Millimetre of mercury", "hi": "मिलीमीटर पारा" }, "factor": "133.322387415" },
+        { "id": "torr", "symbol": "Torr", "name": { "en": "Torr", "hi": "टॉर" }, "factor": "101325/760" },
+        { "id": "inHg", "symbol": "inHg", "name": { "en": "Inch of mercury", "hi": "इंच पारा" }, "factor": "3386.389" }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": { "en": "Energy", "hi": "ऊर्जा" },
+      "icon": "bolt",
+      "base": "J",
+      "default": ["kcal", "kJ"],
+      "units": [
+        { "id": "J", "symbol": "J", "name": { "en": "Joule", "hi": "जूल" }, "factor": "1" },
+        { "id": "kJ", "symbol": "kJ", "name": { "en": "Kilojoule", "hi": "किलोजूल" }, "factor": "1000" },
+        { "id": "cal", "symbol": "cal", "name": { "en": "Calorie", "hi": "कैलोरी" }, "factor": "4.184" },
+        { "id": "kcal", "symbol": "kcal", "name": { "en": "Kilocalorie (food)", "hi": "किलोकैलोरी (भोजन)" }, "factor": "4184" },
+        { "id": "Wh", "symbol": "Wh", "name": { "en": "Watt-hour", "hi": "वाट-घंटा" }, "factor": "3600" },
+        { "id": "kWh", "symbol": "kWh", "name": { "en": "Kilowatt-hour (unit)", "hi": "किलोवाट-घंटा (यूनिट)" }, "factor": "3600000" },
+        { "id": "BTU", "symbol": "BTU", "name": { "en": "British thermal unit", "hi": "ब्रिटिश थर्मल यूनिट" }, "factor": "1055.05585262" },
+        { "id": "eV", "symbol": "eV", "name": { "en": "Electronvolt", "hi": "इलेक्ट्रॉनवोल्ट" }, "factor": "1.602176634E-19" },
+        { "id": "ftlbf", "symbol": "ft·lbf", "name": { "en": "Foot-pound", "hi": "फ़ुट-पाउंड" }, "factor": "1.3558179483314004" }
+      ]
+    },
+    {
+      "id": "power",
+      "name": { "en": "Power", "hi": "शक्ति" },
+      "icon": "electric_bolt",
+      "base": "W",
+      "default": ["kW", "hp"],
+      "units": [
+        { "id": "W", "symbol": "W", "name": { "en": "Watt", "hi": "वाट" }, "factor": "1" },
+        { "id": "kW", "symbol": "kW", "name": { "en": "Kilowatt", "hi": "किलोवाट" }, "factor": "1000" },
+        { "id": "MW", "symbol": "MW", "name": { "en": "Megawatt", "hi": "मेगावाट" }, "factor": "1000000" },
+        { "id": "hp", "symbol": "hp", "name": { "en": "Horsepower", "hi": "हॉर्सपावर" }, "factor": "745.69987158227022" },
+        { "id": "PS", "symbol": "PS", "name": { "en": "Metric horsepower", "hi": "मीट्रिक हॉर्सपावर" }, "factor": "735.49875" },
+        { "id": "BTUh", "symbol": "BTU/h", "name": { "en": "BTU per hour", "hi": "BTU प्रति घंटा" }, "factor": "1055.05585262/3600" },
+        { "id": "TR", "symbol": "TR", "name": { "en": "Ton of refrigeration", "hi": "टन (AC)" }, "factor": "12660670.23144/3600" }
+      ]
+    },
+    {
+      "id": "fuel",
+      "name": { "en": "Fuel economy", "hi": "ईंधन दक्षता" },
+      "icon": "local_gas_station",
+      "base": "kmpl",
+      "default": ["kmpl", "l100km"],
+      "units": [
+        { "id": "kmpl", "symbol": "km/L", "name": { "en": "Kilometre per litre", "hi": "किलोमीटर प्रति लीटर" }, "factor": "1" },
+        { "id": "l100km", "symbol": "L/100 km", "name": { "en": "Litre per 100 km", "hi": "लीटर प्रति 100 किमी" }, "factor": "100", "inverse": true },
+        { "id": "mpgUS", "symbol": "mpg (US)", "name": { "en": "Mile per gallon (US)", "hi": "मील प्रति गैलन (US)" }, "factor": "1.609344/3.785411784" },
+        { "id": "mpgUK", "symbol": "mpg (UK)", "name": { "en": "Mile per gallon (UK)", "hi": "मील प्रति गैलन (UK)" }, "factor": "1.609344/4.54609" }
+      ]
+    },
+    {
+      "id": "angle",
+      "name": { "en": "Angle", "hi": "कोण" },
+      "icon": "architecture",
+      "base": "deg",
+      "default": ["deg", "rad"],
+      "units": [
+        { "id": "deg", "symbol": "°", "name": { "en": "Degree", "hi": "डिग्री" }, "factor": "1" },
+        { "id": "rad", "symbol": "rad", "name": { "en": "Radian", "hi": "रेडियन" }, "factor": "180/pi" },
+        { "id": "grad", "symbol": "gon", "name": { "en": "Gradian", "hi": "ग्रेडियन" }, "factor": "0.9" },
+        { "id": "arcmin", "symbol": "′", "name": { "en": "Arcminute", "hi": "आर्कमिनट" }, "factor": "1/60" },
+        { "id": "arcsec", "symbol": "″", "name": { "en": "Arcsecond", "hi": "आर्कसेकंड" }, "factor": "1/3600" },
+        { "id": "turn", "symbol": "turn", "name": { "en": "Turn", "hi": "चक्कर" }, "factor": "360" },
+        { "id": "mil", "symbol": "mil", "name": { "en": "Mil (NATO)", "hi": "मिल (NATO)" }, "factor": "360/6400" }
+      ]
+    }
+  ]
+}

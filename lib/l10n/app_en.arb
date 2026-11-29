@@ -55,18 +55,30 @@
   "keyHyperbolic": "Hyperbolic functions",
   "keyAngleUnit": "Angle unit: {unit}. Double tap to switch.",
   "@keyAngleUnit": {
-    "placeholders": { "unit": { "type": "String" } }
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "keySin": "Sine",
   "keyCos": "Cosine",
   "keyTan": "Tangent",
   "keyInverse": "Inverse {name}",
   "@keyInverse": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "keyHyperbolicOf": "Hyperbolic {name}",
   "@keyHyperbolicOf": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "keyLn": "Natural logarithm",
   "keyLog": "Logarithm base 10",
@@ -89,5 +101,38 @@
   "keyMemoryClear": "Memory clear",
   "keyMemoryRecall": "Memory recall",
   "keyMemoryAdd": "Memory add",
-  "keyMemorySubtract": "Memory subtract"
+  "keyMemorySubtract": "Memory subtract",
+  "tabCalculator": "Calculator",
+  "tabConverter": "Converter",
+  "from": "From",
+  "to": "To",
+  "enterValue": "Enter a value",
+  "swapUnits": "Swap units",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "favourites": "Favourites",
+  "allUnits": "All units",
+  "searchUnits": "Search units",
+  "noResult": "—",
+  "ratesUpdated": "Rates updated {date}",
+  "@ratesUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesOffline": "Offline — rates from {date}",
+  "@ratesOffline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesLoading": "Downloading exchange rates…",
+  "ratesUnavailable": "Connect to the internet once to download exchange rates.",
+  "ratesAttribution": "Rates by ExchangeRate-API",
+  "refreshRates": "Refresh rates",
+  "retry": "Retry"
 }

@@ -28,14 +28,14 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [x] Riverpod, go_router, lint rules (`very_good_analysis` or `flutter_lints` strict), formatter
 - [x] GitHub Actions CI: analyze + test + build Android & iOS on every PR
 - [x] Environments: `dev`, `staging`, `prod` (flavors / schemes, separate Supabase projects)
-- [x] `docs/` committed: ARCHITECTURE.md, MILESTONES.md, PROMPT.md; plus README, SECURITY.md (stub), CHANGELOG.md
+- [x] `docs/` committed: ARCHITECTURE.md, MILESTONES.md; plus README, SECURITY.md (stub), CHANGELOG.md
 - [x] Conventional Commits + PR template + issue templates
 
 **Done when:** an empty app builds in CI for both platforms and installs as "Calculator".
 
 ---
 
-## M1 — Basic & scientific calculator 🟨
+## M1 — Basic & scientific calculator ✅
 **Branch:** `feat/m1-calculator` · **Tag:** `v0.0.2`
 
 - [x] Expression parser (tokenizer → shunting-yard / Pratt parser), no `eval`
@@ -53,14 +53,14 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 
 ---
 
-## M2 — Unit converter ⬜
+## M2 — Unit converter 🟨
 **Branch:** `feat/m2-converter` · **Tag:** `v0.0.3`
 
-- [ ] JSON-driven unit definitions (add units without code changes)
-- [ ] Length, Area, Volume (litre ↔ US/UK gallon etc.), Weight, Temperature, Speed, Time, Data (1000/1024), Pressure, Energy, Power, Fuel economy, Angle
-- [ ] Currency with live rates (free API), offline cache, "last updated" label
-- [ ] Swap, convert-as-you-type, favourites
-- [ ] Unit tests for every conversion factor
+- [x] JSON-driven unit definitions (add units without code changes)
+- [x] Length, Area, Volume (litre ↔ US/UK gallon etc.), Weight, Temperature, Speed, Time, Data (1000/1024), Pressure, Energy, Power, Fuel economy, Angle
+- [x] Currency with live rates (free API), offline cache, "last updated" label
+- [x] Swap, convert-as-you-type, favourites
+- [x] Unit tests for every conversion factor
 
 ---
 
