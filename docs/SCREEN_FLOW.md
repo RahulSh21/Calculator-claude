@@ -72,7 +72,7 @@ flowchart TB
   GRAPH["Graph: up to 3 functions<br/>pinch · pan · trace"]:::built
   CAM["Camera math: photo → check / edit<br/>expression → use"]:::built
   VOICE["Voice input: English / हिन्दी / Hinglish<br/>speak → preview → use"]:::built
-  WIDGET["Home-screen widget (M3)"]:::planned
+  WIDGET["Home-screen widget<br/>last calculation"]:::built
 
   CALC -- "Σ icon" --> SCI
   SCI -- "Σ icon" --> CALC

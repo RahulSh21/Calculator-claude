@@ -75,7 +75,7 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [x] Graphing: up to 3 functions, pinch-zoom, pan, trace
 - [x] Camera math: on-device ML Kit text recognition → confirm expression → solve
 - [x] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
-- [ ] Home-screen widget (Android App Widget + iOS WidgetKit)
+- [x] Home-screen widget (Android App Widget + iOS WidgetKit)
 - [x] Mic / camera permission asked **only when the user taps the mic / camera button** (calculator features, not vault)
 - [x] Golden tests for financial formulas against known bank calculators
 
@@ -179,6 +179,7 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [ ] Integration tests: backup/restore, PIN reset, device transfer, decoy isolation
 - [ ] Privacy policy, terms, DPDP Act 2023 notice, store listing (unique store title + vault clearly described), App Review notes with demo account and test PIN
 - [ ] Original app icon (must not copy Apple's or Google's calculator icon)
+- [ ] Register the App Group `group.io.github.rahulsh21.calculatorconvertertools` (app + widget extension) in the Apple Developer account before signed iOS builds
 
 ---
 
