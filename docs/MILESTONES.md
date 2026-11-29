@@ -53,7 +53,7 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 
 ---
 
-## M2 — Unit converter 🟨
+## M2 — Unit converter ✅
 **Branch:** `feat/m2-converter` · **Tag:** `v0.0.3`
 
 - [x] JSON-driven unit definitions (add units without code changes)
@@ -64,18 +64,18 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 
 ---
 
-## M3 — Calculator extras (Tools tab) ⬜
-**Branch:** `feat/m3-tools` · **Tag:** `v0.1.0` → **Release v0.1 Calculator alpha**
+## M3 — Calculator extras (Tools tab) 🟨
+**Branch:** `feat/m3-tools-*` (one PR per part: finance, programmer-graph, camera-voice, widget) · **Tag:** `v0.1.0` → **Release v0.1 Calculator alpha**
 
-- [ ] Financial: EMI/loan + amortization table, GST inclusive/exclusive, discount, tip & bill split, SIP, FD, RD, simple & compound interest
-- [ ] Everyday: age, date difference / add-subtract days, BMI, percentage change
+- [x] Financial: EMI/loan + amortization table, GST inclusive/exclusive, discount, tip & bill split, SIP, FD, RD, simple & compound interest
+- [x] Everyday: age, date difference / add-subtract days, BMI, percentage change
 - [ ] Programmer mode: BIN/OCT/DEC/HEX + bitwise AND, OR, XOR, NOT, shifts
 - [ ] Graphing: up to 3 functions, pinch-zoom, pan, trace
 - [ ] Camera math: on-device ML Kit text recognition → confirm expression → solve
 - [ ] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
 - [ ] Home-screen widget (Android App Widget + iOS WidgetKit)
 - [ ] Mic / camera permission asked **only when the user taps the mic / camera button** (calculator features, not vault)
-- [ ] Golden tests for financial formulas against known bank calculators
+- [x] Golden tests for financial formulas against known bank calculators
 
 **Done when:** internal testers use it as a daily calculator for one week with no crash.
 

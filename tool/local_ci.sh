@@ -39,6 +39,7 @@ flutter test --coverage
 step "Coverage gates"
 tool/check_coverage.sh coverage/lcov.info lib/features/calculator/domain/ 95
 tool/check_coverage.sh coverage/lcov.info lib/features/converter/domain/ 95
+tool/check_coverage.sh coverage/lcov.info lib/features/tools/domain/ 95
 
 if $ios; then
   step "Build iOS (prod, unsigned)"

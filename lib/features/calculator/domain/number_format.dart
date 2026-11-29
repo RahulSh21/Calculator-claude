@@ -20,6 +20,25 @@ class NumberFormatter {
   static const _minPlainExponent = -6;
   static const _scientificDigits = 10;
 
+  /// Money: grouped, exactly two decimals, half away from zero:
+  /// `12,34,567.50`. Huge amounts fall back to [format].
+  String money(Value v) {
+    final a = v.r.abs();
+    if (a.signum != 0 && decimalExponent(a) > 15) return format(v);
+    final digits = _fixedPadded(a, 2);
+    final sign = v.r.signum < 0 && digits != '0.00' ? Tok.minus : '';
+    return '$sign${_groupNumber(digits)}';
+  }
+
+  static String _fixedPadded(Rational a, int decimals) {
+    final scaled = (a * pow10(decimals)).round().toString().padLeft(
+      decimals + 1,
+      '0',
+    );
+    final cut = scaled.length - decimals;
+    return '${scaled.substring(0, cut)}.${scaled.substring(cut)}';
+  }
+
   /// Grouped, rounded, with a typographic minus: `−12,34,567.5`.
   String format(Value v) => _format(v.r, grouped: true, minus: Tok.minus);
 

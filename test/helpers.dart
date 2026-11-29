@@ -68,18 +68,22 @@ Future<ProviderContainer> pumpApp(
   Flavor flavor = Flavor.dev,
   Size size = const Size(400, 860),
   http.Client? client,
+  List<Override> overrides = const [],
 }) async {
   tester.view
     ..physicalSize = size * 3
     ..devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   final container = ProviderContainer(
-    overrides: testOverrides(
-      store: store,
-      hook: hook,
-      flavor: flavor,
-      client: client,
-    ),
+    overrides: [
+      ...testOverrides(
+        store: store,
+        hook: hook,
+        flavor: flavor,
+        client: client,
+      ),
+      ...overrides,
+    ],
   );
   addTearDown(container.dispose);
   await tester.pumpWidget(
