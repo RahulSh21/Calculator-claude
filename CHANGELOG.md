@@ -9,7 +9,8 @@ All notable changes to this project are documented here. The format follows
 ## [0.0.3] — M2 Unit converter
 
 ### Changed
-- CI runs only analyze, tests and one Android build on pull requests; all flavors and iOS run on pushes to `main` or on demand, and docs-only changes skip CI (saves free Actions minutes).
+- CI skips docs-only changes and no longer re-runs on merges into `develop`.
+- `tool/local_ci.sh` runs the CI checks locally (`--ios` adds an unsigned iOS build).
 
 ### Added
 - Converter tab next to Calculator (bottom bar in portrait, side rail in landscape); each tab keeps its state.
