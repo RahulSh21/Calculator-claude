@@ -13,7 +13,7 @@ A cross-platform (Android + iOS) app installed and shown on the home screen as *
 - **Paid services:** encrypted cloud backup, device transfer and (v2.0) printing of messages.
 - **Platforms:** Android 8.0+ (API 26) and iOS 15+, one Flutter codebase.
 - **Settings:** calculator settings (theme, number format, haptics) are always visible; vault settings appear only inside the vault — vault key, PIN, decoy PIN, biometrics, auto-lock, intruder selfie, shake to close, A4 print toggle, backup, subscription, Recovery Key, devices, delete account, privacy policy, terms.
-- **Later releases** (M12 voice languages, M13 Secure Chat) are built only when the owner asks. Secure Chat is a Telegram client only: no WhatsApp cloning, no SMS features.
+- **Voice languages (M12)** are built right after the vault (M8), before payments and launch. **Secure Chat (M13, v2.0)** is built only when the owner asks. Secure Chat is a Telegram client only: no WhatsApp cloning, no SMS features.
 
 ## 2. Design principles
 
@@ -288,7 +288,7 @@ sequenceDiagram
 - Uses the phone's speech recogniser, on-device where available; audio never goes to our server.
 - Recognised text → language grammar → normalised expression (e.g. "ढाई सौ लीटर को गैलन में" → `250 L → gal`).
 - **Launch (v0.1): English, Hindi, Hinglish.** Grammars live in `assets/voice/grammars/*.json` behind a `VoiceGrammar` interface.
-- **v1.1:** more Indian languages, each added as a grammar file + tests. If the phone has no recogniser for a language, the mic button explains and falls back to typing.
+- **M12 (v0.6, after M8):** more Indian languages, each added as a grammar file + tests. If the phone has no recogniser for a language, the mic button explains and falls back to typing.
 
 ## 13. Permissions (just-in-time)
 

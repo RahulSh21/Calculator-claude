@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- M12 (more voice languages) moved forward: it is now built right after M8, before payments, and tagged v0.6.0.
+
 ### Added — M3c Camera math and voice input
 - Mic button: say a calculation or a conversion in English, Hindi or Hinglish ("twelve times five", "ढाई सौ लीटर को गैलन में", "500 ka 20 pratishat"); preview, then use it in the calculator or open the converter. Speech recognition is forced on-device, so no audio leaves the phone; languages without an offline model explain and suggest typing.
 - Voice grammars are JSON (`assets/voice/grammars/en.json`, `hi.json`, `hinglish.json`): numbers (incl. all Hindi 0–99, lakh, crore, डेढ़, ढाई, सवा, साढ़े, पौने), operators, percent, units and currencies. New languages need only a new file.
