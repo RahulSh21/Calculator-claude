@@ -1,10 +1,17 @@
 name: CI
 
+# Runs on pull requests, on releases (push to main) and on demand
+# (Actions tab -> CI -> Run workflow). Docs-only changes skip CI.
+# The repo is public, so Actions minutes (incl. macOS) are free. If it ever
+# goes private again, restrict build-ios to `github.event_name !=
+# 'pull_request'` (macOS minutes count 10x) and use tool/local_ci.sh --ios.
 on:
   pull_request:
     branches: [develop, main]
+    paths-ignore: ["**.md", "docs/**", ".github/ISSUE_TEMPLATE/**"]
   push:
-    branches: [develop, main]
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", ".github/ISSUE_TEMPLATE/**"]
   workflow_dispatch:
 
 concurrency:
@@ -20,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -35,6 +42,10 @@ jobs:
         run: flutter test --coverage
       - name: Coverage gate (parser + math engine ≥ 95%)
         run: tool/check_coverage.sh coverage/lcov.info lib/features/calculator/domain/ 95
+      - name: Coverage gate (unit conversions + currency ≥ 95%)
+        run: tool/check_coverage.sh coverage/lcov.info lib/features/converter/domain/ 95
+      - name: Coverage gate (financial + everyday formulas ≥ 95%)
+        run: tool/check_coverage.sh coverage/lcov.info lib/features/tools/domain/ 95
       - uses: actions/upload-artifact@v4
         with:
           name: coverage
@@ -50,11 +61,11 @@ jobs:
       matrix:
         flavor: [dev, staging, prod]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21" # AGP 9 lint needs Java 21 APIs; the app itself targets Java 17
           cache: gradle
       - uses: subosito/flutter-action@v2
         with:
@@ -84,7 +95,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

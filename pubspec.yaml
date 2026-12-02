@@ -3,7 +3,7 @@ description: "Calculator – Converter & Tools"
 publish_to: 'none'
 
 # Version comes from the milestone tags in docs/MILESTONES.md.
-version: 0.0.2+2
+version: 0.1.0+4
 
 environment:
   sdk: ^3.14.0
@@ -17,11 +17,16 @@ dependencies:
     sdk: flutter
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.4
+  google_mlkit_text_recognition: ^1.0.3
+  home_widget: ^0.10.0
+  http: ^1.6.0
+  image_picker: ^1.2.4
   intl: ^0.20.3
   material_ui: ^1.1.0
   meta: ^1.19.0
   rational: ^2.2.3
   shared_preferences: ^2.5.6
+  speech_to_text: ^7.5.0
 
 dev_dependencies:
   flutter_test:
@@ -33,3 +38,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/units/units.json
+    - assets/voice/grammars/

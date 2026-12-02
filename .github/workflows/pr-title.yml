@@ -10,8 +10,17 @@ jobs:
     name: Conventional PR title
     runs-on: ubuntu-latest
     permissions:
-      pull-requests: read
+      contents: read
+      pull-requests: write # to fix GitHub's default title
     steps:
-      - uses: amannn/action-semantic-pull-request@v5
+      - uses: actions/checkout@v5
+      - name: Check (and fix) the title
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          # Passed through env, never inlined into the script.
+          TITLE: ${{ github.event.pull_request.title }}
+          HEAD: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: tool/pr_title.sh

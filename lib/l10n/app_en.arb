@@ -55,18 +55,30 @@
   "keyHyperbolic": "Hyperbolic functions",
   "keyAngleUnit": "Angle unit: {unit}. Double tap to switch.",
   "@keyAngleUnit": {
-    "placeholders": { "unit": { "type": "String" } }
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
   },
   "keySin": "Sine",
   "keyCos": "Cosine",
   "keyTan": "Tangent",
   "keyInverse": "Inverse {name}",
   "@keyInverse": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "keyHyperbolicOf": "Hyperbolic {name}",
   "@keyHyperbolicOf": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "keyLn": "Natural logarithm",
   "keyLog": "Logarithm base 10",
@@ -89,5 +101,181 @@
   "keyMemoryClear": "Memory clear",
   "keyMemoryRecall": "Memory recall",
   "keyMemoryAdd": "Memory add",
-  "keyMemorySubtract": "Memory subtract"
+  "keyMemorySubtract": "Memory subtract",
+  "tabCalculator": "Calculator",
+  "tabConverter": "Converter",
+  "from": "From",
+  "to": "To",
+  "enterValue": "Enter a value",
+  "swapUnits": "Swap units",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "favourites": "Favourites",
+  "allUnits": "All units",
+  "searchUnits": "Search units",
+  "noResult": "—",
+  "ratesUpdated": "Rates updated {date}",
+  "@ratesUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesOffline": "Offline — rates from {date}",
+  "@ratesOffline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesLoading": "Downloading exchange rates…",
+  "ratesUnavailable": "Connect to the internet once to download exchange rates.",
+  "ratesAttribution": "Rates by ExchangeRate-API",
+  "refreshRates": "Refresh rates",
+  "retry": "Retry",
+  "tabTools": "Tools",
+  "toolsMoney": "Money",
+  "toolsEveryday": "Everyday",
+  "toolEmi": "Loan EMI",
+  "toolEmiSub": "Monthly instalment and repayment schedule",
+  "toolGst": "GST",
+  "toolGstSub": "Add or remove GST",
+  "toolDiscount": "Discount",
+  "toolDiscountSub": "Sale price and savings",
+  "toolTip": "Tip & split",
+  "toolTipSub": "Share a bill",
+  "toolSip": "SIP",
+  "toolSipSub": "Monthly investment growth",
+  "toolFd": "Fixed deposit",
+  "toolFdSub": "Maturity amount",
+  "toolRd": "Recurring deposit",
+  "toolRdSub": "Monthly deposit maturity",
+  "toolInterest": "Interest",
+  "toolInterestSub": "Simple and compound interest",
+  "toolAge": "Age",
+  "toolAgeSub": "Exact age and next birthday",
+  "toolDates": "Dates",
+  "toolDatesSub": "Days between dates, add days",
+  "toolBmi": "BMI",
+  "toolBmiSub": "Body-mass index",
+  "toolPercent": "% change",
+  "toolPercentSub": "Increase or decrease",
+  "loanAmount": "Loan amount",
+  "interestRate": "Interest rate (% a year)",
+  "tenure": "Tenure",
+  "unitYears": "Years",
+  "unitMonths": "Months",
+  "unitDays": "Days",
+  "monthlyEmi": "Monthly EMI",
+  "totalInterest": "Total interest",
+  "totalPayment": "Total payment",
+  "schedule": "Repayment schedule",
+  "showMonthly": "Show every month",
+  "colYear": "Year",
+  "colMonth": "Month",
+  "colPrincipal": "Principal",
+  "colInterest": "Interest",
+  "colBalance": "Balance",
+  "amount": "Amount",
+  "gstRate": "GST rate (%)",
+  "gstAdd": "Add GST",
+  "gstRemove": "Remove GST",
+  "baseAmount": "Amount before GST",
+  "gstAmount": "GST",
+  "cgst": "CGST",
+  "sgst": "SGST",
+  "totalAmount": "Total",
+  "price": "Price",
+  "discountPct": "Discount (%)",
+  "extraDiscountPct": "Extra discount (%), optional",
+  "finalPrice": "You pay",
+  "youSave": "You save",
+  "bill": "Bill amount",
+  "tipPct": "Tip (%)",
+  "people": "People",
+  "tipAmount": "Tip",
+  "perPerson": "Each person pays",
+  "monthlyInvestment": "Monthly investment",
+  "expectedReturn": "Expected return (% a year)",
+  "periodYears": "Period (years)",
+  "periodMonths": "Period (months)",
+  "invested": "Invested",
+  "estimatedReturns": "Estimated returns",
+  "totalValue": "Total value",
+  "depositAmount": "Deposit amount",
+  "monthlyDeposit": "Monthly deposit",
+  "compounding": "Compounding",
+  "compYearly": "Yearly",
+  "compHalfYearly": "Half-yearly",
+  "compQuarterly": "Quarterly",
+  "compMonthly": "Monthly",
+  "maturityAmount": "Maturity amount",
+  "interestEarned": "Interest earned",
+  "principalAmount": "Principal",
+  "timeYears": "Time (years)",
+  "simpleInterest": "Simple",
+  "compoundInterest": "Compound",
+  "dateOfBirth": "Date of birth",
+  "ageOn": "Age on",
+  "totalDays": "Total days",
+  "nextBirthday": "Days to next birthday",
+  "fromDate": "From",
+  "toDate": "To",
+  "daysBetween": "Days between",
+  "weeks": "Weeks",
+  "addDays": "Add or subtract days",
+  "daysToAdd": "Days (use − to subtract)",
+  "resultDate": "Result date",
+  "startDate": "Start date",
+  "weightKg": "Weight (kg)",
+  "heightCm": "Height (cm)",
+  "bmiValue": "BMI",
+  "bmiUnderweight": "Underweight",
+  "bmiNormal": "Normal",
+  "bmiOverweight": "Overweight",
+  "bmiObese": "Obese",
+  "bmiNote": "WHO adult categories. Not medical advice.",
+  "oldValue": "Old value",
+  "newValue": "New value",
+  "change": "Change",
+  "difference": "Difference",
+  "pickDate": "Pick a date",
+  "toolsMaths": "Maths",
+  "toolProgrammer": "Programmer",
+  "toolProgrammerSub": "BIN, OCT, DEC, HEX and bitwise",
+  "toolGraph": "Graph",
+  "toolGraphSub": "Plot up to 3 functions",
+  "signed": "Signed",
+  "graphHint": "e.g. x^2 − 2x + 1, sin(x), sqrt(x)",
+  "resetView": "Reset view",
+  "traceHint": "Touch and hold to trace · drag to move · pinch to zoom",
+  "functionLabel": "Function {n}",
+  "@functionLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceInput": "Voice input",
+  "cameraMath": "Scan maths with the camera",
+  "listening": "Listening…",
+  "speakNow": "Say a calculation, e.g. “12 times 5” or “250 litres to gallons”",
+  "voiceNotUnderstood": "Didn't catch a calculation. Try again or type it instead.",
+  "voiceUnavailable": "Voice input isn't available offline for this language on this phone. Download it in your phone's speech settings, or type instead.",
+  "tryAgain": "Try again",
+  "use": "Use",
+  "heard": "Heard: “{text}”",
+  "@heard": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "noMathFound": "Couldn't find any maths in the photo.",
+  "checkExpression": "Check the expression",
+  "otherLines": "Other lines found"
 }

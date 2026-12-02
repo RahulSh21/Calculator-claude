@@ -94,6 +94,7 @@ class Parser {
     if (t == Tok.plus) return _expression(_unaryBp);
     if (t == Tok.pi) return const ConstantNode(Constant.pi);
     if (t == Tok.e) return const ConstantNode(Constant.e);
+    if (t == Tok.variable) return const VariableNode();
     if (Tok.isValue(t)) return ValueNode(parseValueToken(t));
     if (Tok.isCompleteNumber(t)) return ValueNode(Value(Rational.parse(t)));
     if (t == Tok.open) {

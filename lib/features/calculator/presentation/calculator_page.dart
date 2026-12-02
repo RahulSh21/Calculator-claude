@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:calculator/app/more_menu.dart';
 import 'package:calculator/app/router.dart';
 import 'package:calculator/features/calculator/domain/number_format.dart';
 import 'package:calculator/features/calculator/presentation/calculator_controller.dart';
 import 'package:calculator/features/calculator/presentation/widgets/display.dart';
 import 'package:calculator/features/calculator/presentation/widgets/keypad.dart';
 import 'package:calculator/features/settings/presentation/settings_controller.dart';
+import 'package:calculator/features/tools/presentation/input_sheets.dart';
 import 'package:calculator/l10n/gen/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,14 +91,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
       onLongKey: _longPress,
     );
 
-    final moreMenu = PopupMenuButton<String>(
-      key: const Key('more_menu'),
-      tooltip: l.more,
-      onSelected: (_) => context.push(Routes.settings),
-      itemBuilder: (_) => [
-        PopupMenuItem(value: 'settings', child: Text(l.settings)),
-      ],
-    );
+    const moreMenu = MoreMenu();
     final historyButton = IconButton(
       key: const Key('open_history'),
       tooltip: l.history,
@@ -125,6 +120,18 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
         ),
       ),
     );
+    final voiceButton = IconButton(
+      key: const Key('open_voice'),
+      tooltip: l.voiceInput,
+      icon: const Icon(Icons.mic_none),
+      onPressed: () => showVoiceSheet(context),
+    );
+    final cameraButton = IconButton(
+      key: const Key('open_camera'),
+      tooltip: l.cameraMath,
+      icon: const Icon(Icons.photo_camera_outlined),
+      onPressed: () => scanMaths(context, ref),
+    );
     final display = CalculatorDisplay(onLongPress: _showClipboardMenu);
 
     final Widget body;
@@ -143,6 +150,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Row(children: [historyButton, moreMenu]),
+                      Row(children: [voiceButton, cameraButton]),
                       backspaceButton,
                     ],
                   ),
@@ -165,7 +173,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     } else {
       body = Column(
         children: [
-          Align(alignment: Alignment.centerRight, child: moreMenu),
+          const Align(alignment: Alignment.centerRight, child: moreMenu),
           Expanded(flex: 4, child: display),
           Row(
             children: [
@@ -177,6 +185,8 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
                 onPressed: () => setState(() => _scientific = !_scientific),
               ),
               historyButton,
+              voiceButton,
+              cameraButton,
               const Spacer(),
               backspaceButton,
             ],

@@ -1,5 +1,7 @@
 # Calculator — Milestones & Roadmap
 
+Order of work: M0 → M8, then **M12**, then M9 → M11, then M13. (M12 keeps its number; it was moved forward.)
+
 Status legend: ⬜ not started · 🟨 in progress · ✅ done
 
 Each milestone = one feature branch → one Pull Request into `develop` → tagged release when merged to `main`.
@@ -13,8 +15,8 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 |---|---|---|
 | **v0.1 – Calculator alpha** | M0–M3 | Basic, scientific, converter, all calculator extras incl. voice (English, Hindi, Hinglish) |
 | **v0.5 – Vault beta** | M4–M8 | Accounts, encrypted vault, notes, passwords, browser, documents & contacts, protection features |
+| **v0.6 – Voice languages** | M12 | More Indian languages for voice input (moved before launch, after M8) |
 | **v1.0 – Public launch** | M9–M11 | Paid cloud backup, device transfer, payments, store launch |
-| **v1.1 – Voice languages** | M12 | More Indian languages for voice input |
 | **v2.0 – Secure Chat** | M13 | Telegram inside the vault, disguised notifications, paid message printing |
 
 ---
@@ -28,14 +30,14 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [x] Riverpod, go_router, lint rules (`very_good_analysis` or `flutter_lints` strict), formatter
 - [x] GitHub Actions CI: analyze + test + build Android & iOS on every PR
 - [x] Environments: `dev`, `staging`, `prod` (flavors / schemes, separate Supabase projects)
-- [x] `docs/` committed: ARCHITECTURE.md, MILESTONES.md, PROMPT.md; plus README, SECURITY.md (stub), CHANGELOG.md
+- [x] `docs/` committed: ARCHITECTURE.md, MILESTONES.md; plus README, SECURITY.md (stub), CHANGELOG.md
 - [x] Conventional Commits + PR template + issue templates
 
 **Done when:** an empty app builds in CI for both platforms and installs as "Calculator".
 
 ---
 
-## M1 — Basic & scientific calculator 🟨
+## M1 — Basic & scientific calculator ✅
 **Branch:** `feat/m1-calculator` · **Tag:** `v0.0.2`
 
 - [x] Expression parser (tokenizer → shunting-yard / Pratt parser), no `eval`
@@ -53,29 +55,29 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 
 ---
 
-## M2 — Unit converter ⬜
+## M2 — Unit converter ✅
 **Branch:** `feat/m2-converter` · **Tag:** `v0.0.3`
 
-- [ ] JSON-driven unit definitions (add units without code changes)
-- [ ] Length, Area, Volume (litre ↔ US/UK gallon etc.), Weight, Temperature, Speed, Time, Data (1000/1024), Pressure, Energy, Power, Fuel economy, Angle
-- [ ] Currency with live rates (free API), offline cache, "last updated" label
-- [ ] Swap, convert-as-you-type, favourites
-- [ ] Unit tests for every conversion factor
+- [x] JSON-driven unit definitions (add units without code changes)
+- [x] Length, Area, Volume (litre ↔ US/UK gallon etc.), Weight, Temperature, Speed, Time, Data (1000/1024), Pressure, Energy, Power, Fuel economy, Angle
+- [x] Currency with live rates (free API), offline cache, "last updated" label
+- [x] Swap, convert-as-you-type, favourites
+- [x] Unit tests for every conversion factor
 
 ---
 
-## M3 — Calculator extras (Tools tab) ⬜
-**Branch:** `feat/m3-tools` · **Tag:** `v0.1.0` → **Release v0.1 Calculator alpha**
+## M3 — Calculator extras (Tools tab) 🟨
+**Branch:** `feat/m3-tools-*` (one PR per part: finance, programmer-graph, camera-voice, widget) · **Tag:** `v0.1.0` → **Release v0.1 Calculator alpha**
 
-- [ ] Financial: EMI/loan + amortization table, GST inclusive/exclusive, discount, tip & bill split, SIP, FD, RD, simple & compound interest
-- [ ] Everyday: age, date difference / add-subtract days, BMI, percentage change
-- [ ] Programmer mode: BIN/OCT/DEC/HEX + bitwise AND, OR, XOR, NOT, shifts
-- [ ] Graphing: up to 3 functions, pinch-zoom, pan, trace
-- [ ] Camera math: on-device ML Kit text recognition → confirm expression → solve
-- [ ] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
-- [ ] Home-screen widget (Android App Widget + iOS WidgetKit)
-- [ ] Mic / camera permission asked **only when the user taps the mic / camera button** (calculator features, not vault)
-- [ ] Golden tests for financial formulas against known bank calculators
+- [x] Financial: EMI/loan + amortization table, GST inclusive/exclusive, discount, tip & bill split, SIP, FD, RD, simple & compound interest
+- [x] Everyday: age, date difference / add-subtract days, BMI, percentage change
+- [x] Programmer mode: BIN/OCT/DEC/HEX + bitwise AND, OR, XOR, NOT, shifts
+- [x] Graphing: up to 3 functions, pinch-zoom, pan, trace
+- [x] Camera math: on-device ML Kit text recognition → confirm expression → solve
+- [x] Voice input: on-device speech recognition; English, Hindi, Hinglish grammars (numbers, operators, units, "% of", conversions)
+- [x] Home-screen widget (Android App Widget + iOS WidgetKit)
+- [x] Mic / camera permission asked **only when the user taps the mic / camera button** (calculator features, not vault)
+- [x] Golden tests for financial formulas against known bank calculators
 
 **Done when:** internal testers use it as a daily calculator for one week with no crash.
 
@@ -145,6 +147,14 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 
 ---
 
+## M12 — More voice languages ⬜
+**Branch:** `feat/m12-voice-languages` · **Tag:** `v0.6.0` (built right after M8, before payments)
+
+- [ ] Add grammars for Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi (one PR per language is fine)
+- [ ] Language auto-detect or picker; fall back to typed input when the device has no recogniser for that language
+
+---
+
 ## M9 — Cloud backup, device transfer & payments ⬜
 **Branch:** `feat/m9-cloud-payments` · **Tag:** `v0.8.0`
 
@@ -169,6 +179,7 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [ ] Integration tests: backup/restore, PIN reset, device transfer, decoy isolation
 - [ ] Privacy policy, terms, DPDP Act 2023 notice, store listing (unique store title + vault clearly described), App Review notes with demo account and test PIN
 - [ ] Original app icon (must not copy Apple's or Google's calculator icon)
+- [ ] Register the App Group `group.io.github.rahulsh21.calculatorconvertertools` (app + widget extension) in the Apple Developer account before signed iOS builds
 
 ---
 
@@ -178,14 +189,6 @@ Tick the checkboxes in this file as part of each PR so the repo always shows the
 - [ ] Closed beta feedback fixed
 - [ ] Submitted to App Store and Google Play, approved, released
 - [ ] Crash monitoring live (user data scrubbed), support email & grievance contact live
-
----
-
-## M12 — More voice languages ⬜
-**Branch:** `feat/m12-voice-languages` · **Tag:** `v1.1.0`
-
-- [ ] Add grammars for Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi (one PR per language is fine)
-- [ ] Language auto-detect or picker; fall back to typed input when the device has no recogniser for that language
 
 ---
 

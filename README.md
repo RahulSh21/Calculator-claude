@@ -10,7 +10,7 @@ The design is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and the roadmap 
 ## Requirements
 
 - Flutter **3.50.1** (stable), Dart 3.14
-- Android: Android Studio / Android SDK, JDK 17
+- Android: Android Studio / Android SDK, JDK 21 (the build tools need it; the app targets Java 17)
 - iOS: Xcode 26+, CocoaPods
 
 ## Flavors
@@ -86,7 +86,7 @@ lib/
   l10n/       en, hi (.arb); generated code goes to l10n/gen (git-ignored)
 assets/       units, voice grammars
 supabase/     migrations, functions, policies
-docs/         ARCHITECTURE.md, MILESTONES.md, PROMPT.md
+docs/         ARCHITECTURE.md, MILESTONES.md, SCREEN_FLOW.md
 ```
 
 ## Git workflow

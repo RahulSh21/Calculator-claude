@@ -6,9 +6,13 @@ import 'package:calculator/features/calculator/domain/math/value.dart';
 
 /// Evaluates expression trees.
 class Evaluator {
-  const new({this.angleUnit = AngleUnit.degrees});
+  const new({this.angleUnit = AngleUnit.degrees, this.x});
 
   final AngleUnit angleUnit;
+
+  /// Value of the graph variable; expressions using `x` without it are a
+  /// syntax error.
+  final Value? x;
 
   /// Parses and evaluates [tokens]. Throws [CalcException].
   Value evaluateTokens(List<String> tokens) => evaluate(Parser.parse(tokens));
@@ -17,6 +21,7 @@ class Evaluator {
     ValueNode(:final value) => value,
     ConstantNode(constant: Constant.pi) => CalcMath.pi(),
     ConstantNode(constant: Constant.e) => CalcMath.e(),
+    VariableNode() => x ?? (throw const CalcException(CalcErrorKind.syntax)),
     NegateNode(:final operand) => -evaluate(operand),
     BinaryNode(:final op, :final left, :final right) => _binary(
       op,
